@@ -1,22 +1,14 @@
-const Menu = () =>{
+import { Nav } from 'react-bootstrap';
 
-    return(        
-    <div className="collapse navbar-collapse" id="navbarNav">
-          <ul className="navbar-nav ms-auto">
-            <li className="nav-item">
-              <a className="nav-link active" href="#">Inicio</a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link" href="#">Servicios</a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link" href="#">Reservas</a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link" href="#">Contacto</a>
-            </li>
-          </ul>
-    </div>)
-}
+const Menu = () => {
+  return (
+    <Nav className="ms-auto">
+      <Nav.Link href="#" active>Inicio</Nav.Link>
+      <Nav.Link href="#">Servicios</Nav.Link>
+      <Nav.Link href="#">Reservas</Nav.Link>
+      <Nav.Link href="#">Contacto</Nav.Link>
+    </Nav>
+  );
+};
 
 export default Menu;
