@@ -14,7 +14,7 @@ import { Link } from 'react-router-dom';
 const Inicio = () => {
   return (
     <>
-      <Container className="text-center my-4">
+      <Container className="text-center">
         <Image src={logoEjemplo} thumbnail className="mb-4 cont" />
       </Container>
 
@@ -51,6 +51,9 @@ const Inicio = () => {
               </Card.Body>
             </Card>
           </Col>
+        </Row>
+        <Row className="justify-content-center">
+            <Button as={Link} to="/Login" variant="dark"> Soy admin</Button>
         </Row>
       </Container>
     </>
