@@ -6,10 +6,10 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   plugins: [react(),
     VitePWA({
-        //Utilizando un custom service worker
-        // strategies: 'injectManifest',
-        // srcDir: 'src',
-        // filename: 'custom-sw.js',
+      //Utilizando un custom service worker
+        strategies: 'injectManifest',
+        srcDir: 'src',
+        filename: 'custom-sw.js',
 
       //Service Worker se registra automáticamente y actualiza cuando hay una nueva versión disponible
         registerType: 'autoUpdate',

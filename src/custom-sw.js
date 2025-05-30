@@ -40,7 +40,7 @@ registerRoute(
 
 // 🌐 API externa: obtener de red primero, con fallback a caché si no hay conexión
 registerRoute(
-  ({ url }) => url.origin === 'https://api.example.com', // cambia esto por tu API real
+  ({ url }) => url.origin === 'https://localhost:7257/',
   new NetworkFirst({
     cacheName: 'api-cache',
     networkTimeoutSeconds: 3,
