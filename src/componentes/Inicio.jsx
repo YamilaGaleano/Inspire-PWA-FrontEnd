@@ -1,7 +1,4 @@
-import logoEjemplo from "../assets/logoejemplo.webp";
-import sucursalCentro from "../assets/ejemplosucursal2.jpeg";
-import sucursalPocitos from "../assets/ejemplosucursal.jpg";
-
+import { useState, useEffect } from 'react';
 import Container from 'react-bootstrap/Container';
 import Image from 'react-bootstrap/Image';
 import Card from 'react-bootstrap/Card';
@@ -10,8 +7,26 @@ import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import { Link } from 'react-router-dom';
 
+// Logo local
+import logoEjemplo from "../assets/logoejemplo.webp";
+import ejemploSucursal from  "../assets/ejemploSucursal.jpg";
 
 const Inicio = () => {
+  const [sucursales, setSucursales] = useState([]);
+
+  useEffect(() => {
+    fetch('https://localhost:7257/api/Franchise')
+      .then(response => response.json())
+      .then(data => {
+        if (data.codigo === 200 && data.sucursales) {
+          setSucursales(data.sucursales);
+        } else {
+          console.error("Error al obtener sucursales:", data.mensaje);
+        }
+      })
+      .catch(error => console.error('Error en la petición:', error));
+  }, []);
+
   return (
     <>
       <Container className="text-center">
@@ -24,36 +39,26 @@ const Inicio = () => {
 
       <Container>
         <Row className="justify-content-center">
-          <Col md={4} className="mb-4">
-            <Card>
-              <Card.Img variant="top" src={sucursalCentro} />
-              <Card.Body>
-                <Card.Title>Sucursal Centro</Card.Title>
-                <Card.Text>
-                  Dirección: 18 de Julio 1234, Montevideo<br />
-                  Teléfono: 099 123 456
-                </Card.Text>
-                <Button as={Link} to="/HomePage" variant="dark">Ver Turnos</Button>
-              </Card.Body>
-            </Card>
-          </Col>
-
-          <Col md={4} className="mb-4">
-            <Card>
-              <Card.Img variant="top" src={sucursalPocitos} />
-              <Card.Body>
-                <Card.Title>Sucursal Pocitos</Card.Title>
-                <Card.Text>
-                  Dirección: Benito Blanco 5678, Montevideo<br />
-                  Teléfono: 098 987 654
-                </Card.Text>
-                <Button as={Link} to="/HomePage" variant="dark">Ver Turnos</Button>
-              </Card.Body>
-            </Card>
-          </Col>
+          {sucursales.map((sucursal) => (
+            <Col key={sucursal.id} md={4} className="mb-4">
+              <Card>
+                <Card.Img variant="top" src={sucursal.photo?.url || ejemploSucursal} />
+                <Card.Body>
+                  <Card.Title>{sucursal.name}</Card.Title>
+                  <Card.Text>
+                    Dirección: {sucursal.address}<br />
+                    Teléfono: {sucursal.phone}
+                  </Card.Text>
+                  <Button as={Link} to={`/HomePage/${sucursal.id}`} variant="dark">
+                    Ver Informacion
+                  </Button>
+                </Card.Body>
+              </Card>
+            </Col>
+          ))}
         </Row>
         <Row className="justify-content-center">
-            <Button as={Link} to="/Login" variant="dark"> Soy admin</Button>
+          <Button as={Link} to="/Login" variant="dark">Soy admin</Button>
         </Row>
       </Container>
     </>
