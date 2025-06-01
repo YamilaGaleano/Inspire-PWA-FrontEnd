@@ -9,7 +9,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Inicio />} />
-      <Route path="/HomePage" element={<HomePage/>} />
+      <Route path="/HomePage/:id" element={<HomePage />} />
       <Route path="/Admin" element={<TurnosPage/>} />
       <Route path="/Login" element={<Login/>} />
     </Routes>
