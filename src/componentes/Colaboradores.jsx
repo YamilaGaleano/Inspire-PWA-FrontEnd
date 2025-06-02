@@ -1,13 +1,65 @@
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import Container from "react-bootstrap/Container";
+import Row from "react-bootstrap/Row";
+import Col from "react-bootstrap/Col";
+import Card from "react-bootstrap/Card";
+import "../styles/colaboradores.css"; // Asegurate que el path sea correcto
 
-const Colaboradores =()=>{
-    return (
+const Colaboradores = () => {
+  const { id } = useParams();
+  const [colaboradores, setColaboradores] = useState([]);
+
+  useEffect(() => {
+    fetch(`https://localhost:7257/api/Collaborator/GetByFranchiseId/${id}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.codigo === 200) {
+          console.log("Colaboradores:", data.colaboradores);
+          setColaboradores(data.colaboradores);
+        } else {
+          console.error("Error en respuesta:", data.mensaje);
+        }
+      })
+      .catch((err) => console.error("Error en fetch:", err));
+  }, [id]);
+
+  return (
     <div className="section">
-        <h1>Nuestros Colaboradores</h1>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempor sapien sed sapien suscipit, vel tincidunt elit scelerisque. Maecenas at diam a ipsum faucibus fermentum. Aenean eu tincidunt elit. Praesent sed risus et sem laoreet blandit. Vivamus dignissim nunc sit amet risus lacinia volutpat. Suspendisse potenti. Duis bibendum sapien non velit tincidunt, vel porta sapien scelerisque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Integer tincidunt finibus velit, nec pulvinar nunc malesuada in.
+      <Container className="my-4">
+        <h1 className="text-center mb-4">Nuestros Colaboradores</h1>
+        <p className="text-center">
+          Conocé a nuestro talentoso equipo de barberos, cada uno comprometido con brindar una experiencia de calidad y estilo a nuestros clientes.
+          En esta sección podrás ver sus perfiles, valoraciones y desempeño dentro de cada sucursal.
+        </p>
 
-Aliquam erat volutpat. Morbi dapibus luctus elit, nec ultricies risus aliquam non. In accumsan nisi nec justo egestas tempor. Curabitur nec fermentum turpis. In hac habitasse platea dictumst. Nam ut massa lorem. Sed nec erat ut nisi porta facilisis nec in justo. Sed id justo massa. Phasellus in nulla nec risus rhoncus malesuada. Fusce tristique velit vitae sapien viverra, ut rhoncus tortor luctus.
-</p>
-    </div>)
-}
+        <Row className="justify-content-center mt-4">
+          {colaboradores.map((colab) => (
+            <Col key={colab.id} md={4} className="mb-4">
+              <Card className="h-100 text-center card-colaborador">
+                <div className="image-container">
+                  <Card.Img
+                    variant="top"
+                    src={`/assets/${colab.photo.url}`}
+                    alt={colab.name}
+                    className="img-hover"
+                  />
+                </div>
+                <Card.Body>
+                  <Card.Title className="fw-bold">{colab.name}</Card.Title>
+                  <Card.Text className="mb-1">
+                    Valoración: ⭐ {colab.rating}
+                  </Card.Text>
+                  <Card.Text>Promedio: {colab.averageRating}</Card.Text>
+                </Card.Body>
+              </Card>
+            </Col>
+          ))}
+        </Row>
+      </Container>
+    </div>
+  );
+};
 
-export default Colaboradores
+export default Colaboradores;
+

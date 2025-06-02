@@ -1,0 +1,27 @@
+.card-colaborador {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.card-colaborador:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.image-container {
+  overflow: hidden;
+}
+
+.card-colaborador img {
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 4/5;
+  transition: transform 0.4s ease;
+}
+
+.card-colaborador:hover img {
+  transform: scale(1.05);
+}
+

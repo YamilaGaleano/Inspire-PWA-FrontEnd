@@ -5,6 +5,7 @@ import Header from "./Header";
 import Carousel from "./Carousel";
 import MainContent from "./MainContent";
 import Footer from "./Footer";
+import Colaboradores from "./Colaboradores";
 
 const HomePage = () => {
   const { id } = useParams();
