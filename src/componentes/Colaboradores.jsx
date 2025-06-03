@@ -1,22 +1,24 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Container from "react-bootstrap/Container";
-import Row from "react-bootstrap/Row";
-import Col from "react-bootstrap/Col";
 import Card from "react-bootstrap/Card";
-import "../styles/colaboradores.css"; // Asegurate que el path sea correcto
+import Button from "react-bootstrap/Button";
+import "../styles/colaboradores.css";
 
 const Colaboradores = () => {
   const { id } = useParams();
   const [colaboradores, setColaboradores] = useState([]);
+  const [promedioGlobal, setPromedioGlobal] = useState(0);
 
   useEffect(() => {
     fetch(`https://localhost:7257/api/Collaborator/GetByFranchiseId/${id}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.codigo === 200) {
-          console.log("Colaboradores:", data.colaboradores);
           setColaboradores(data.colaboradores);
+
+          const suma = data.colaboradores.reduce((acc, colab) => acc + colab.averageRating, 0);
+          setPromedioGlobal((suma / data.colaboradores.length).toFixed(1));
         } else {
           console.error("Error en respuesta:", data.mensaje);
         }
@@ -30,36 +32,41 @@ const Colaboradores = () => {
         <h1 className="text-center mb-4">Nuestros Colaboradores</h1>
         <p className="text-center">
           Conocé a nuestro talentoso equipo de barberos, cada uno comprometido con brindar una experiencia de calidad y estilo a nuestros clientes.
-          En esta sección podrás ver sus perfiles, valoraciones y desempeño dentro de cada sucursal.
         </p>
 
-        <Row className="justify-content-center mt-4">
-          {colaboradores.map((colab) => (
-            <Col key={colab.id} md={4} className="mb-4">
-              <Card className="h-100 text-center card-colaborador">
-                <div className="image-container">
-                  <Card.Img
-                    variant="top"
-                    src={`/assets/${colab.photo.url}`}
-                    alt={colab.name}
-                    className="img-hover"
-                  />
-                </div>
-                <Card.Body>
-                  <Card.Title className="fw-bold">{colab.name}</Card.Title>
-                  <Card.Text className="mb-1">
-                    Valoración: ⭐ {colab.rating}
-                  </Card.Text>
-                  <Card.Text>Promedio: {colab.averageRating}</Card.Text>
-                </Card.Body>
-              </Card>
-            </Col>
-          ))}
-        </Row>
+        <p className="text-center text-muted">
+          Total colaboradores: {colaboradores.length} | Promedio general: {promedioGlobal} ⭐
+        </p>
+
+        <div className="scroll-wrapper mt-4">
+          <div className="scroll-container">
+            {colaboradores.map((colab) => (
+              <div key={colab.id} className="card-wrapper scroll-snap-item">
+                <Card className="h-100 text-center card-colaborador">
+                  <div className="image-container">
+                    <Card.Img
+                      variant="top"
+                      src={`/assets/${colab.photo.url}`}
+                      alt={colab.name}
+                      className="img-hover"
+                    />
+                  </div>
+                  <Card.Body>
+                    <Card.Title className="fw-bold">{colab.name}</Card.Title>
+                    <Card.Text>Valoración: ⭐ {colab.rating}</Card.Text>
+                    <Card.Text className="fst-italic text-muted">
+                      “Excelente servicio y atención.” {/* Comentario simulado */}
+                    </Card.Text>
+                    <Button variant="dark" size="sm">Reservar turno</Button>
+                  </Card.Body>
+                </Card>
+              </div>
+            ))}
+          </div>
+        </div>
       </Container>
     </div>
   );
 };
 
 export default Colaboradores;
-

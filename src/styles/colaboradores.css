@@ -1,27 +1,68 @@
 .card-colaborador {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  max-width: 250px; /* Limita el ancho */
+  margin: auto;     /* Centra horizontalmente */
+  background-color: #ffffff;
+}
+.card-wrapper {
+  width: 300px;
 }
 
 .card-colaborador:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
 }
 
 .image-container {
   overflow: hidden;
+  border-bottom: 1px solid #eee;
 }
 
 .card-colaborador img {
   width: 100%;
+  height: auto;
   object-fit: cover;
   aspect-ratio: 4/5;
   transition: transform 0.4s ease;
 }
 
 .card-colaborador:hover img {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
+
+.card-colaborador .card-body {
+  padding: 12px;
+}
+
+.card-colaborador .card-title {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.card-colaborador .card-text {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.scroll-wrapper {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.scroll-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  min-width: fit-content;
+}
+
+.card-wrapper {
+  flex: 0 0 auto;
+  width: 250px; /* ajustable */
+}
+
+
 
