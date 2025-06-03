@@ -54,9 +54,6 @@ const Colaboradores = () => {
                   <Card.Body>
                     <Card.Title className="fw-bold">{colab.name}</Card.Title>
                     <Card.Text>Valoración: ⭐ {colab.rating}</Card.Text>
-                    <Card.Text className="fst-italic text-muted">
-                      “Excelente servicio y atención.” {/* Comentario simulado */}
-                    </Card.Text>
                     <Button variant="dark" size="sm">Reservar turno</Button>
                   </Card.Body>
                 </Card>
