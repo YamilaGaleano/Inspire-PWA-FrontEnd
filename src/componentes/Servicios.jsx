@@ -1,13 +1,37 @@
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import Servicio from './Servicio';
 
 const Servicios =()=>{
-    return (
-    <div className="section">
-        <h1>Nuestros Servicios</h1>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tempor sapien sed sapien suscipit, vel tincidunt elit scelerisque. Maecenas at diam a ipsum faucibus fermentum. Aenean eu tincidunt elit. Praesent sed risus et sem laoreet blandit. Vivamus dignissim nunc sit amet risus lacinia volutpat. Suspendisse potenti. Duis bibendum sapien non velit tincidunt, vel porta sapien scelerisque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Integer tincidunt finibus velit, nec pulvinar nunc malesuada in.
+    const { id } = useParams();
+    const [servicios, setServicio] = useState([]);
 
-Aliquam erat volutpat. Morbi dapibus luctus elit, nec ultricies risus aliquam non. In accumsan nisi nec justo egestas tempor. Curabitur nec fermentum turpis. In hac habitasse platea dictumst. Nam ut massa lorem. Sed nec erat ut nisi porta facilisis nec in justo. Sed id justo massa. Phasellus in nulla nec risus rhoncus malesuada. Fusce tristique velit vitae sapien viverra, ut rhoncus tortor luctus.
-</p>
-    </div>)
+    useEffect(() => {
+        if (id) {
+            fetch(`https://localhost:7257/api/Service/GetByFranchiseId/${id}`)
+                .then((res) => res.json())
+                .then((data) => {
+                    if (data.codigo === 200) {
+                        setServicio(data.servicios);
+                        console.log("Servicios obtenidos:", data.servicios);
+                    } else {
+                        console.error("Error al obtener servicios:", data.mensaje);
+                    }
+                })
+                .catch((error) => console.error("Error:", error));
+        }
+    }, [id]);
+
+    return (
+        <section className="servicios-section">
+                <h1 className="servicios-titulo">Nuestros Servicios</h1>
+                <div className="servicios-lista">
+                    {servicios.map((servicio) => (
+                        <Servicio key={servicio.id} {...servicio} />
+                    ))}
+                </div>
+        </section>
+    );
 }
 
 export default Servicios
