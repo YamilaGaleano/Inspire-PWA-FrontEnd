@@ -24,7 +24,7 @@ const Servicios =()=>{
 
     return (
         <section className="servicios-section">
-                <h1 className="servicios-titulo" className="text-center mb-4">Nuestros Servicios</h1>
+                <h1 className="servicios-titulo">Nuestros Servicios</h1>
                 <div className="servicios-lista">
                     {servicios.map((servicio) => (
                         <Servicio key={servicio.id} {...servicio} />
