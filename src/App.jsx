@@ -12,7 +12,6 @@ function App() {
       <Route path="/" element={<Inicio />} />
       <Route path="/HomePage/:id" element={<HomePage />} />
       <Route path="/Admin" element={<TurnosPage/>} />
-      <Route path="/HomePage/:id" element={<HomePage />} />
       <Route path="/Login" element={<Login/>} />
     </Routes>
   );

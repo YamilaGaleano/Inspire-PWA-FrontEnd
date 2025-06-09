@@ -2,6 +2,9 @@ import { Carousel } from 'react-bootstrap';
 import ejemplo from '../assets/ejemplo.jpg';
 import ejemplo5 from '../assets/ejemplo5.jpg';
 import ejemplo6 from '../assets/ejemplo6.jpg';
+import '../styles/carousel.css'; // o './carousel.css' si está en la misma carpeta
+
+
 
 const CarouselInspire = () => {
   return (
