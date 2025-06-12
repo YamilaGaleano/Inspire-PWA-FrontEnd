@@ -1,60 +1,69 @@
 .servicios-section {
-    padding: 2rem;
-    background-color: #e7e4e4b2;
-    min-height: 70vh;
-    color: rgba(0, 0, 0, 0.8);
+  width: 100vw; 
+  margin-left: calc(-50vw + 50%); 
+  background-color: #e7e4e4b2;
+  padding: 4rem 1rem;
+}
+
+
+.servicios-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .servicios-titulo {
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  font-family: 'Segoe UI', sans-serif;
+  color: #111;
 }
 
 .servicios-lista {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .servicio-card {
-    display: flex;
-    align-items: center;
-    background-color: #c2bfbfbd;
-    padding: 1rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    transition: border 0.3s ease;
-    border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  background-color: #c2bfbfbd;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid transparent;
 }
-
 .servicio-card:hover {
-    border: 1px solid #888;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
 }
 
 .servicio-info {
-    flex: 1;
+  flex: 1;
 }
 
 .servicio-nombre {
-    font-size: 1.1rem;
-    margin: 0 0 0.25rem 0;
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem 0;
 }
 
 .servicio-detalles {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.9rem;
-    color: #353434;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #353434;
 }
 
 .servicio-precio {
-    font-weight: bold;
-    color: #000000bb;
+  font-weight: bold;
+  color: #000000bb;
 }
 
 .servicio-chevron {
-    font-size: 1.5rem;
-    color: #888;
-    margin-left: 1rem;
+  font-size: 1.5rem;
+  color: #888;
+  margin-left: 1rem;
 }

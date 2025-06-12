@@ -23,15 +23,19 @@ const Servicios =()=>{
     }, [id]);
 
     return (
-        <section className="servicios-section">
-                <h1 className="servicios-titulo">Nuestros Servicios</h1>
-                <div className="servicios-lista">
-                    {servicios.map((servicio) => (
-                        <Servicio key={servicio.id} {...servicio} />
-                    ))}
-                </div>
-        </section>
-    );
+  <section className="servicios-section">
+    <div className="servicios-wrapper">
+      <h1 className="text-center mb-4">Nuestros Servicios</h1>
+      <div className="servicios-lista">
+        {servicios.map((servicio) => (
+          <Servicio key={servicio.id} {...servicio} />
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+
 }
 
 export default Servicios
