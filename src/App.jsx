@@ -1,21 +1,31 @@
-import HomePage from  './componentes/HomePage';
-import TurnosPage from './componentes/TurnosPage';
+import HomePage from './componentes/HomePage';
+import Dashboard from './componentes/Dashboard';
 import Login from './componentes/Login';
-import './styles/global.css';
 import Inicio from './componentes/Inicio';
-import { Routes, Route } from 'react-router-dom';
-import Colaboradores from "./componentes/Colaboradores";
+import TurnosCalendar from './componentes/TurnosCalendar';
+import Test from './componentes/test';
+import Test2 from './componentes/test2';
+import './styles/global.css';
+
+import { Routes, Route, Navigate } from 'react-router-dom';
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Inicio />} />
       <Route path="/HomePage/:id" element={<HomePage />} />
-      <Route path="/Admin" element={<TurnosPage/>} />
-      <Route path="/Login" element={<Login/>} />
+      <Route path="/Login" element={<Login />} />
+
+      {/* Rutas dentro del layout de Admin */}
+      <Route path="/Admin" element={<Dashboard />}>
+        <Route index element={<Navigate to="inicio" />} />
+        <Route path="inicio" element={<Test />} />
+        <Route path="citas" element={<TurnosCalendar />} />
+        <Route path="servicios" element={<Test />} />
+        <Route path="empleados" element={<Test2 />} />
+      </Route>
     </Routes>
   );
 }
 
 export default App;
-
