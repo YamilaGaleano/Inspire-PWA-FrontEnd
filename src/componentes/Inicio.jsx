@@ -13,9 +13,11 @@ import ejemploSucursal from  "../assets/ejemploSucursal.jpg";
 
 const Inicio = () => {
   const [sucursales, setSucursales] = useState([]);
+  const apiUrl = import.meta.env.VITE_API_URL;
+  console.log("apiurl", apiUrl);
 
   useEffect(() => {
-    fetch('https://localhost:7257/api/Franchise')
+    fetch(`${apiUrl}/api/Franchise`)
       .then(response => response.json())
       .then(data => {
         if (data.codigo === 200 && data.sucursales) {

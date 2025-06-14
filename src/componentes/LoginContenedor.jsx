@@ -7,10 +7,11 @@ const LoginContenedor = () => {
   const navigate = useNavigate();
   const [errorLogin, setErrorLogin] = useState(false)
   const [errorMsj, setErrorMsj] = useState("")
+  const apiUrl = import.meta.env.VITE_API_URL;
   const Login = (datos) => { 
     let data = {email: datos.email, password: datos.password}
 
-fetch(`https://localhost:7257/api/Login`, {
+fetch(`${apiUrl}/api/Login`, {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json'

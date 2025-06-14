@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const Servicio = ({ name, description, price, duration }) => {
     return (
         <div className="servicio-card">
@@ -11,7 +13,8 @@ const Servicio = ({ name, description, price, duration }) => {
                     <span className="servicio-precio">${price}</span>
                 </div>
             </div>
-            <div className="servicio-chevron">›</div>
+            <Link to={`/reserva`} className="servicio-chevron">›</Link>
+            {/* <div className="servicio-chevron">›</div> */}
         </div>
     );
 };

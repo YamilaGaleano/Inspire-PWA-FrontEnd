@@ -5,10 +5,11 @@ import Servicio from './Servicio';
 const Servicios =()=>{
     const { id } = useParams();
     const [servicios, setServicio] = useState([]);
+    const apiUrl = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
         if (id) {
-            fetch(`https://localhost:7257/api/Service/GetByFranchiseId/${id}`)
+            fetch(`${apiUrl}/api/Service/GetByFranchiseId/${id}`)
                 .then((res) => res.json())
                 .then((data) => {
                     if (data.codigo === 200) {

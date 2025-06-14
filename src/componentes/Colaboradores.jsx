@@ -9,9 +9,10 @@ const Colaboradores = () => {
   const { id } = useParams();
   const [colaboradores, setColaboradores] = useState([]);
   const [promedioGlobal, setPromedioGlobal] = useState(0);
+  const apiUrl = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
-    fetch(`https://localhost:7257/api/Collaborator/GetByFranchiseId/${id}`)
+    fetch(`${apiUrl}/api/Collaborator/GetByFranchiseId/${id}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.codigo === 200) {
