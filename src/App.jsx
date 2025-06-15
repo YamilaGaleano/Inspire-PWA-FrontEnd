@@ -5,6 +5,7 @@ import Inicio from './componentes/Inicio';
 import TurnosCalendar from './componentes/TurnosCalendar';
 import Test from './componentes/test';
 import Test2 from './componentes/test2';
+import ReservaTurno from './componentes/ReservaTurno.jsx';
 import './styles/global.css';
 
 import { Routes, Route, Navigate } from 'react-router-dom';
@@ -23,6 +24,14 @@ function App() {
         <Route path="citas" element={<TurnosCalendar />} />
         <Route path="servicios" element={<Test />} />
         <Route path="empleados" element={<Test2 />} />
+      </Route>
+      {/* Rutas dentro del layout de Reserva */}
+      <Route path="/reserva" element={<ReservaTurno />}>
+        <Route index element={<Navigate to="servicios" />} />
+        <Route path="servicios" element={<Test />} />
+        <Route path="equipo" element={<Test2 />} />
+        <Route path="horario" element={<Test />} />
+        <Route path="confirmar"  element={<Test2 />} />
       </Route>
     </Routes>
   );

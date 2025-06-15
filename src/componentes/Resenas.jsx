@@ -6,9 +6,10 @@ import "./../styles/resenas.css";
 const Resenas = () => {
   const { id } = useParams();
   const [resenas, setResenas] = useState([]);
-
+  const apiUrl = import.meta.env.VITE_API_URL;
+  
   useEffect(() => {
-    fetch(`https://localhost:7257/api/Review/GetReviewsByFranchiseId/${id}`)
+    fetch(`${apiUrl}/api/Review/GetReviewsByFranchiseId/${id}`)
       .then((res) => {
         if (!res.ok) throw new Error(`Error HTTP: ${res.status}`);
         return res.json();

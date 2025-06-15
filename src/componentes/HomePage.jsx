@@ -5,14 +5,14 @@ import Header from "./Header";
 import Carousel from "./Carousel";
 import MainContent from "./MainContent";
 import Footer from "./Footer";
-import Colaboradores from "./Colaboradores";
 
 const HomePage = () => {
   const { id } = useParams();
+  const apiUrl = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     if (id) {
-      fetch(`https://localhost:7257/api/Franchise/GetByID/${id}`)
+      fetch(`${apiUrl}/api/Franchise/GetByID/${id}`)
         .then((res) => res.json())
         .then((data) => {
           if (data.codigo === 200) {

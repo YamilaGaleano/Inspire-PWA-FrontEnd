@@ -1,0 +1,36 @@
+.booking-steps .breadcrumb {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.step-item {
+  background-color: #e9ecef;
+  border-radius: 20px;
+  padding: 0.4rem 1rem;
+  font-weight: 500;
+  color: #6c757d;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.step-item::before {
+  display: none !important;
+}
+
+.step-item:hover {
+  text-decoration: none;
+  background-color: #ced4da;
+}
+
+.step-item.active-step {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.step-item.completed-step {
+  background-color: #198754;
+  color: white;
+}
