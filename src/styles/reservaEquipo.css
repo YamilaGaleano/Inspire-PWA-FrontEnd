@@ -1,0 +1,147 @@
+.card-colaborador {
+  width: 100%;
+  max-width: 160px;
+  margin: 0 auto;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  background: white;
+  position: relative;
+  transition: 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-colaborador:hover {
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.15);
+}
+
+.card-colaborador.seleccionado {
+  border: 2px solid #007bff;
+}
+
+.img-colaborador {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.badge-rating {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: white;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nombre {
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.sub {
+  color: #888;
+  font-size: 12px;
+}
+
+.icono-aleatorio {
+  font-size: 36px;
+  color: #007bff;
+  margin-bottom: 8px;
+}
+
+.reserva-equipo-layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.colaboradores-panel {
+  flex: 0.6;
+}
+
+.colaboradores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 20px;
+  justify-content: center;
+}
+
+
+.resumen-panel {
+  flex: 0.4;
+  max-width: 360px;
+}
+
+.resumen-box {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.resumen-colaborador-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 📱 Mobile view */
+@media (max-width: 768px) {
+  .reserva-equipo-layout {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .colaboradores-panel,
+  .resumen-panel {
+    flex: 1;
+    max-width: 100%;
+  }
+
+  .resumen-panel {
+    margin-top: 24px;
+  }
+
+  .resumen-box {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+
+  .colaboradores-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    justify-content: center;
+  }
+
+  .card-colaborador {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .colaboradores-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-colaborador {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+}
