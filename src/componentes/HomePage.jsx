@@ -12,6 +12,7 @@ const HomePage = () => {
 
   useEffect(() => {
     if (id) {
+      localStorage.setItem("franchiseId", id);
       fetch(`${apiUrl}/api/Franchise/GetByID/${id}`)
         .then((res) => res.json())
         .then((data) => {
