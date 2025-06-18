@@ -1,0 +1,11 @@
+.mainContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem; /* Espaciado lateral en pantallas más chicas */
+  margin-top: 100px !important;
+}
+
+.section{
+
+    margin-bottom: 100px;
+}
