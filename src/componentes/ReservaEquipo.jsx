@@ -10,7 +10,6 @@ const ReservaEquipo = () => {
 
   const franchiseId = localStorage.getItem("franchiseId");
   const servicioSeleccionado = JSON.parse(localStorage.getItem("servicioSeleccionado"));
-  const franquiciaSeleccionada = JSON.parse(localStorage.getItem("franchiseInfo"));
 
   useEffect(() => {
     if (!franchiseId) return;
@@ -61,7 +60,7 @@ const ReservaEquipo = () => {
                 alt={colab.name}
                 className="img-colaborador"
               />
-              <div className="badge-rating">⭐ {colab.averageRating.toFixed(1)}</div>
+              <div className="badge-rating">⭐ {colab.rating}</div>
               <div className="nombre">{colab.name}</div>
               <div className="sub">{colab.role}</div>
             </div>
