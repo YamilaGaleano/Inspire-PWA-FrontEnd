@@ -10,10 +10,16 @@ import { Link } from 'react-router-dom';
 // Logo local
 import logoEjemplo from "../assets/logoejemplo.webp";
 import ejemploSucursal from  "../assets/ejemploSucursal.jpg";
+import { useReserva } from '../context/ReservaContext';
+
 
 const Inicio = () => {
   const [sucursales, setSucursales] = useState([]);
   const apiUrl = import.meta.env.VITE_API_URL;
+  const { setServicioSeleccionado, setServicios } = useReserva();
+  setServicios([]);
+  setServicioSeleccionado(null);
+
   console.log("apiurl", apiUrl);
 
   useEffect(() => {
