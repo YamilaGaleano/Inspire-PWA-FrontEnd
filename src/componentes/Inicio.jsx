@@ -21,6 +21,7 @@ const Inicio = () => {
   setServicioSeleccionado(null);
 
   console.log("apiurl", apiUrl);
+  consolo.log("hola");
 
   useEffect(() => {
     fetch(`${apiUrl}/api/Franchise`)
