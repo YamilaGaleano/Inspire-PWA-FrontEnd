@@ -1,10 +1,10 @@
 import { useReserva } from '../context/ReservaContext';
 
-const Test = () => {
+const ReservaServicios = () => {
   const { servicios, servicioSeleccionado, setServicioSeleccionado } = useReserva();
 
   return (
-    <section className="servicios-section">
+    <section className="contenido-panel">
       <h2 className="servicios-titulo">Seleccionar servicio</h2>
       <div className="servicios-lista">
         {servicios.map((servicio) => (
@@ -22,4 +22,4 @@ const Test = () => {
   );
 };
 
-export default Test;
+export default ReservaServicios;
