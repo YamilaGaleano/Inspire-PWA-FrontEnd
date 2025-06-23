@@ -2,7 +2,7 @@ import ResumenReserva from './ResumenReserva';
 
 const MainContentReserva = ({ children }) => {
   return (
-    <div className="main-reserva-layout">
+    <div className="reserva-columns">
       <div className="contenido-reserva">
         {children}
       </div>
