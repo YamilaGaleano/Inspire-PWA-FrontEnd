@@ -34,7 +34,7 @@ const ReservaEquipo = () => {
       <h2 className="fw-bold mb-4">Selecciona a un profesional del equipo</h2>
       <div className="colaboradores-grid">
         <div
-          className={`card-colaborador ${seleccionado === "random" ? "seleccionado" : ""}`}
+          className={`card-colaborador-Reserva ${seleccionado === "random" ? "seleccionado" : ""}`}
           onClick={() => handleSeleccion({ id: "random", name: "Cualquier profesional" })}
         >
           <div className="icono-aleatorio">🔀</div>
@@ -45,7 +45,7 @@ const ReservaEquipo = () => {
         {colaboradores.map((colab) => (
           <div
             key={colab.id}
-            className={`card-colaborador ${seleccionado === colab.id ? "seleccionado" : ""}`}
+            className={`card-colaborador-Reserva ${seleccionado === colab.id ? "seleccionado" : ""}`}
             onClick={() => handleSeleccion(colab)}
           >
             <img

@@ -85,13 +85,10 @@
   height: 100%;
 }
 
-
-
-
 /* equipo */
-.card-colaborador {
+.card-colaborador-Reserva {
   width: 100%;
-  max-width: 160px;
+  max-width: 220px;
   margin: 0 auto;
   border: 1px solid #ddd;
   border-radius: 12px;
@@ -106,18 +103,18 @@
   align-items: center;
 }
 
-.card-colaborador:hover {
+.card-colaborador-Reserva:hover {
   border-color: #007bff;
   box-shadow: 0 0 8px rgba(0, 123, 255, 0.15);
 }
 
-.card-colaborador.seleccionado {
+.card-colaborador-Reserva.seleccionado {
   border: 2px solid #007bff;
 }
 
 .img-colaborador {
   width: 100%;
-  height: 100px;
+  height: 160px;
   object-fit: cover;
   border-radius: 8px;
   margin-bottom: 8px;
@@ -238,7 +235,7 @@
     justify-content: center;
   }
 
-  .card-colaborador {
+  .card-colaborador-Reserva {
     max-width: 100%;
   }
 }
@@ -248,7 +245,7 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .card-colaborador {
+  .card-colaborador-Reserva {
     max-width: 100%;
     margin: 0 auto;
   }
