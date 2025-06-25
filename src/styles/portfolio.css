@@ -1,0 +1,77 @@
+.portfolio-section {
+  background-color: #ffffff;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.portfolio-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #222;
+  letter-spacing: 0.5px;
+}
+
+.portfolio-subtitle {
+  font-size: 1rem;
+  color: #555;
+  letter-spacing: 0.5px;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+/* SCROLL */
+.scroll-wrapper {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-container {
+  display: flex;
+  gap: 1rem;
+  min-width: fit-content;
+  padding: 0 1rem;
+  scroll-snap-type: x mandatory;
+}
+
+.card-wrapper {
+  flex: 0 0 auto;
+  width: 280px;
+  scroll-snap-align: start;
+}
+
+/* CARD */
+.card-colaborador {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 8px;
+  overflow: visible; /* Cambiado para permitir overflow del hover */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  background-color: #ffffff;
+  position: relative;
+  z-index: 0;
+}
+
+.card-colaborador:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+/* IMAGE */
+.image-container {
+  border-bottom: 1px solid #eee;
+}
+
+.card-colaborador img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+  transition: transform 0.4s ease;
+  transform-origin: center;
+}
+
+.card-colaborador:hover img {
+  transform: scale(1.02); /* suave sin recorte */
+}
