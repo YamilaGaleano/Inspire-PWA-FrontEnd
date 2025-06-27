@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useReserva } from "../context/ReservaContext";
+import { ChevronLeft, ChevronRight } from "lucide-react"; // íconos opcionales si usás Lucide
 
 const formatFechaCorta = (iso) => {
   const date = new Date(iso);
@@ -24,8 +25,9 @@ const ReservaHorario = () => {
   const [diasUnicos, setDiasUnicos] = useState([]);
   const [diaSeleccionado, setDiaSeleccionado] = useState(null);
   const [horaSeleccionada, setHoraSeleccionada] = useState(null);
+  const carruselRef = useRef();
 
-  const { colaboradorSeleccionado, servicioSeleccionado } = useReserva();
+  const { colaboradorSeleccionado, servicioSeleccionado, horario, setHorario } = useReserva();
   const franchiseId = localStorage.getItem("franchiseId");
 
   useEffect(() => {
@@ -40,7 +42,6 @@ const ReservaHorario = () => {
           const all = data.appointmentSlots.flat().filter((s) => !s.isReserved);
           setSlots(all);
 
-          // Extraer días únicos para el encabezado
           const fechas = [
             ...new Map(all.map((s) => [s.startTime.split("T")[0], s])).values(),
           ];
@@ -54,11 +55,30 @@ const ReservaHorario = () => {
     (s) => s.startTime.split("T")[0] === diaSeleccionado
   );
 
+  const scrollCarrusel = (direccion) => {
+    if (carruselRef.current) {
+      carruselRef.current.scrollBy({
+        left: direccion === "izq" ? -200 : 200,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
     <div className="p-4 w-full max-w-3xl mx-auto">
-      {/* Barra de días */}
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex gap-3 overflow-x-auto">
+      {/* Encabezado con scroll horizontal */}
+      <div className="flex items-center gap-2 mb-6">
+        <button
+          onClick={() => scrollCarrusel("izq")}
+          className="p-2 rounded-full bg-gray-200 hover:bg-gray-300"
+        >
+          <ChevronLeft size={20} />
+        </button>
+
+        <div
+          ref={carruselRef}
+          className="flex gap-3 overflow-x-auto no-scrollbar scroll-smooth px-1"
+        >
           {diasUnicos.map((s) => {
             const fecha = formatFechaCorta(s.startTime);
             return (
@@ -68,7 +88,7 @@ const ReservaHorario = () => {
                   setDiaSeleccionado(fecha.iso);
                   setHoraSeleccionada(null);
                 }}
-                className={`text-center px-3 py-2 rounded-lg border ${
+                className={`text-center px-3 py-2 rounded-lg min-w-[60px] border shrink-0 ${
                   diaSeleccionado === fecha.iso
                     ? "bg-blue-600 text-white font-semibold"
                     : "bg-white"
@@ -80,18 +100,25 @@ const ReservaHorario = () => {
             );
           })}
         </div>
+
+        <button
+          onClick={() => scrollCarrusel("der")}
+          className="p-2 rounded-full bg-gray-200 hover:bg-gray-300"
+        >
+          <ChevronRight size={20} />
+        </button>
       </div>
 
-      {/* Horas disponibles */}
+      {/* Lista scrollable de horas */}
       <div>
         <h2 className="text-xl font-bold mb-4">Horas disponibles:</h2>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="max-h-64 overflow-y-auto space-y-2 pr-2">
           {slotsDelDia.length > 0 ? (
             slotsDelDia.map((slot) => (
               <button
                 key={slot.id}
                 onClick={() => setHoraSeleccionada(slot.id)}
-                className={`w-full py-2 rounded border text-sm ${
+                className={`w-full py-2 rounded border text-sm block text-center ${
                   horaSeleccionada === slot.id
                     ? "bg-blue-600 text-white font-semibold"
                     : "bg-gray-100 hover:bg-gray-200"
@@ -101,7 +128,7 @@ const ReservaHorario = () => {
               </button>
             ))
           ) : (
-            <p className="col-span-3 text-gray-500">Sin horarios disponibles</p>
+            <p className="text-gray-500">Sin horarios disponibles</p>
           )}
         </div>
       </div>

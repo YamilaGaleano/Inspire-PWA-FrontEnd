@@ -8,7 +8,8 @@ export const ReservaProvider = ({ children }) => {
   const [servicios, setServicios] = useState([]);
   const [servicioSeleccionado, setServicioSeleccionado] = useState(null);
   const [sucursalSeleccionada, setSucursalSeleccionada] = useState(null);
-  const [colaboradorSeleccionado, setColaboradorSeleccionado] = useState(null); 
+  const [colaboradorSeleccionado, setColaboradorSeleccionado] = useState(null);
+  const [horario, setHorario] = useState(null);
 
   return (
     <ReservaContext.Provider
@@ -20,7 +21,9 @@ export const ReservaProvider = ({ children }) => {
         sucursalSeleccionada,
         setSucursalSeleccionada,
         colaboradorSeleccionado,               
-        setColaboradorSeleccionado            
+        setColaboradorSeleccionado,
+        horario,
+        setHorario,            
       }}
     >
       {children}
