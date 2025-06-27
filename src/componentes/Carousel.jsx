@@ -40,7 +40,17 @@ const CarouselInspire = () => {
         >
           <h2 className="m-0">INSPIRE hair studio</h2>
           <p>Te inspiramos a cambiar tu imagen</p>
-          <button className="btnReserva">Reserva</button>
+          <button
+            className="btnReserva"
+            onClick={() => {
+              const target = document.getElementById('servicios');
+              if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+          >
+            Reserva
+          </button>
         </div>
       </div>
     </div>

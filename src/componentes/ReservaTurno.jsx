@@ -1,22 +1,19 @@
-import { useParams } from "react-router-dom";
-import BookingSteps from "./BookingSteps";// ajustá el path según tu estructura
+import BookingSteps from "./BookingSteps";
 import MainContentReserva from "./MainContentReserva";
+import HeaderReserva from "./HeaderReserva";
 import { Outlet } from 'react-router-dom';
 
 const ReservaTurno = () => {
-//   const { name } = useParams();
-    console.log("entre")
   return (
-    <>
-      <div className="p-4">
-        {/* <HeaderReserva/> */}
+    <div className="reserva-layout">
+      <HeaderReserva />
+      <div className="reserva-content">
         <BookingSteps currentStep="Servicios" />
         <MainContentReserva>
-            <Outlet/>
-            {/* <Resumen/> */}
+          <Outlet />
         </MainContentReserva>
       </div>
-    </>
+    </div>
   );
 };
 
