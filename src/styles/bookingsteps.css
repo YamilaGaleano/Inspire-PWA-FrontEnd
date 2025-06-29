@@ -1,36 +1,31 @@
-.booking-steps .breadcrumb {
+.custom-breadcrumb {
   display: flex;
-  gap: 8px;
-  justify-content: center;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 1rem;
+  gap: 4px;
   margin-bottom: 1.5rem;
   flex-wrap: wrap;
 }
 
-.step-item {
-  background-color: #e9ecef;
-  border-radius: 20px;
-  padding: 0.4rem 1rem;
-  font-weight: 500;
+.breadcrumb-link {
+  text-decoration: none;
   color: #6c757d;
-  text-decoration: none;
-  transition: background-color 0.3s, color 0.3s;
+  transition: color 0.2s;
 }
 
-.step-item::before {
-  display: none !important;
+.breadcrumb-link:hover {
+  text-decoration: underline;
+  color: #495057;
 }
 
-.step-item:hover {
-  text-decoration: none;
-  background-color: #ced4da;
+.breadcrumb-link.active-step {
+  font-weight: bold;
+  color: #212529;
+  pointer-events: none; /* Desactiva clic en el paso actual */
 }
 
-.step-item.active-step {
-  background-color: #0d6efd;
-  color: white;
-}
-
-.step-item.completed-step {
-  background-color: #198754;
-  color: white;
+.separator {
+  margin: 0 6px;
+  color: #adb5bd;
 }

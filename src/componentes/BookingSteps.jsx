@@ -1,5 +1,5 @@
-import Breadcrumb from 'react-bootstrap/Breadcrumb';
 import { Link, useLocation } from 'react-router-dom';
+
 const steps = [
   { label: "Servicios", path: "/reserva/servicios" },
   { label: "Equipo", path: "/reserva/equipo" },
@@ -12,24 +12,21 @@ const BookingSteps = () => {
   const currentPath = location.pathname;
 
   return (
-    <div className="booking-steps">
-      <Breadcrumb>
-        {steps.map((step, index) => {
-          const isActive = currentPath === step.path;
-          const isCompleted = steps.findIndex(s => s.path === currentPath) > index;
-
-          return (
-            <Breadcrumb.Item
-              key={step.label}
-              linkAs={Link}
-              linkProps={{ to: step.path }}
-              className={`step-item ${isActive ? 'active-step' : ''} ${isCompleted ? 'completed-step' : ''}`}
+    <div className="custom-breadcrumb">
+      {steps.map((step, index) => {
+        const isActive = currentPath === step.path;
+        return (
+          <span key={step.label}>
+            <Link
+              to={step.path}
+              className={`breadcrumb-link ${isActive ? 'active-step' : 'inactive-step'}`}
             >
               {step.label}
-            </Breadcrumb.Item>
-          );
-        })}
-      </Breadcrumb>
+            </Link>
+            {index < steps.length - 1 && <span className="separator"> &gt; </span>}
+          </span>
+        );
+      })}
     </div>
   );
 };
