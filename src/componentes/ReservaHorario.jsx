@@ -1,137 +1,92 @@
-import { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from 'react';
 import { useReserva } from "../context/ReservaContext";
-import { ChevronLeft, ChevronRight } from "lucide-react"; // íconos opcionales si usás Lucide
 
-const formatFechaCorta = (iso) => {
-  const date = new Date(iso);
-  return {
-    dia: date.toLocaleDateString("es-ES", { weekday: "short" }),
-    numero: date.getDate(),
-    mes: date.toLocaleDateString("es-ES", { month: "long" }),
-    iso: iso.split("T")[0], // yyyy-mm-dd
-  };
-};
-
-const formatHora = (iso) => {
-  return new Date(iso).toLocaleTimeString("es-ES", {
-    hour: "2-digit",
-    minute: "2-digit",
+// Utilidad para generar fechas desde hoy hasta +60 días
+const getNextNDays = (n) => {
+  const today = new Date();
+  return Array.from({ length: n }, (_, i) => {
+    const date = new Date(today);
+    date.setDate(today.getDate() + i);
+    return date;
   });
 };
 
-const ReservaHorario = () => {
-  const apiUrl = import.meta.env.VITE_API_URL;
-  const [slots, setSlots] = useState([]);
-  const [diasUnicos, setDiasUnicos] = useState([]);
-  const [diaSeleccionado, setDiaSeleccionado] = useState(null);
-  const [horaSeleccionada, setHoraSeleccionada] = useState(null);
-  const carruselRef = useRef();
+// Formateo de fechas y horas
+const formatDate = (date) =>
+  date.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
 
-  const { colaboradorSeleccionado, servicioSeleccionado, horario, setHorario } = useReserva();
-  const franchiseId = localStorage.getItem("franchiseId");
+const formatTimeFromISO = (isoString) => {
+  const date = new Date(isoString);
+  return date.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+};
+
+const ReservaHorario = () => {
+  const fechas = getNextNDays(60);
+  const [fechaSeleccionada, setFechaSeleccionada] = useState(fechas[0]);
+  const { colaboradorSeleccionado, servicioSeleccionado, horarios, setHorarios, horariosSeleccionados, setHorariosSeleccionados } = useReserva();
+  const apiUrl = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
-    if (!franchiseId || !colaboradorSeleccionado || !servicioSeleccionado) return;
-
     fetch(
-      `${apiUrl}/api/Agenda/Available-Slots?collaboratorId=${colaboradorSeleccionado.id}&serviceId=${servicioSeleccionado.id}`
+      `${apiUrl}/api/Agenda/Available-Slots?collaboratorId=${colaboradorSeleccionado.id}&serviceId=${servicioSeleccionado.id}&date=${fechaSeleccionada.toISOString()}`
     )
       .then((res) => res.json())
       .then((data) => {
+        console.log("fechaSeleccionada:", fechaSeleccionada.toISOString());
+        console.log("Datos obtenidos:", data);
+        
         if (data.codigo === 200) {
-          const all = data.appointmentSlots.flat().filter((s) => !s.isReserved);
-          setSlots(all);
-
-          const fechas = [
-            ...new Map(all.map((s) => [s.startTime.split("T")[0], s])).values(),
-          ];
-          setDiasUnicos(fechas);
-          setDiaSeleccionado(fechas[0]?.startTime.split("T")[0]);
+          // data.appointmentSlots es un array de arrays
+          setHorarios(data.appointmentSlots);
+        } else {
+          console.error("Error al obtener los horarios:", data.mensaje);
+          setHorarios([]);
         }
-      });
-  }, [franchiseId, colaboradorSeleccionado, servicioSeleccionado]);
-
-  const slotsDelDia = slots.filter(
-    (s) => s.startTime.split("T")[0] === diaSeleccionado
-  );
-
-  const scrollCarrusel = (direccion) => {
-    if (carruselRef.current) {
-      carruselRef.current.scrollBy({
-        left: direccion === "izq" ? -200 : 200,
-        behavior: "smooth",
-      });
-    }
-  };
+      }
+    ).catch((err) => console.error("Error en fetch:", err));
+  }, [colaboradorSeleccionado, servicioSeleccionado, fechaSeleccionada]);
 
   return (
-    <div className="p-4 w-full max-w-3xl mx-auto">
-      {/* Encabezado con scroll horizontal */}
-      <div className="flex items-center gap-2 mb-6">
-        <button
-          onClick={() => scrollCarrusel("izq")}
-          className="p-2 rounded-full bg-gray-200 hover:bg-gray-300"
-        >
-          <ChevronLeft size={20} />
-        </button>
+    <div className="contenedor">
+      {/* Fechas */}
+      <div className="fechas">
+        {fechas.map((fecha, idx) => {
+          const esSeleccionada = fecha.toDateString() === fechaSeleccionada.toDateString();
+          return (
+            <button
+              key={idx}
+              className={`fecha ${esSeleccionada ? 'seleccionada' : ''}`}
+              onClick={() => setFechaSeleccionada(fecha)}
+            >
+              {formatDate(fecha)}
+            </button>
+          );
+        })}
+      </div>
 
-        <div
-          ref={carruselRef}
-          className="flex gap-3 overflow-x-auto no-scrollbar scroll-smooth px-1"
-        >
-          {diasUnicos.map((s) => {
-            const fecha = formatFechaCorta(s.startTime);
+      {/* Horarios */}
+      {horarios.length === 0 ? (
+        <p>No hay horarios disponibles</p>
+      ) : (
+        <div className="horarios">
+          {horarios.map((bloque) => {
+            const primerSlot = bloque[0];
+            const id = primerSlot.id
             return (
               <button
-                key={s.id}
+                key={id}
+                className="horario"
                 onClick={() => {
-                  setDiaSeleccionado(fecha.iso);
-                  setHoraSeleccionada(null);
+                  setHorariosSeleccionados(bloque);
+                  console.log("bloque:", bloque);
                 }}
-                className={`text-center px-3 py-2 rounded-lg min-w-[60px] border shrink-0 ${
-                  diaSeleccionado === fecha.iso
-                    ? "bg-blue-600 text-white font-semibold"
-                    : "bg-white"
-                }`}
               >
-                <div className="text-xs">{fecha.dia}</div>
-                <div className="text-lg">{fecha.numero}</div>
+                {formatTimeFromISO(primerSlot.startTime)}
               </button>
             );
           })}
         </div>
-
-        <button
-          onClick={() => scrollCarrusel("der")}
-          className="p-2 rounded-full bg-gray-200 hover:bg-gray-300"
-        >
-          <ChevronRight size={20} />
-        </button>
-      </div>
-
-      {/* Lista scrollable de horas */}
-      <div>
-        <h2 className="text-xl font-bold mb-4">Horas disponibles:</h2>
-        <div className="max-h-64 overflow-y-auto space-y-2 pr-2">
-          {slotsDelDia.length > 0 ? (
-            slotsDelDia.map((slot) => (
-              <button
-                key={slot.id}
-                onClick={() => setHoraSeleccionada(slot.id)}
-                className={`w-full py-2 rounded border text-sm block text-center ${
-                  horaSeleccionada === slot.id
-                    ? "bg-blue-600 text-white font-semibold"
-                    : "bg-gray-100 hover:bg-gray-200"
-                }`}
-              >
-                {formatHora(slot.startTime)}
-              </button>
-            ))
-          ) : (
-            <p className="text-gray-500">Sin horarios disponibles</p>
-          )}
-        </div>
-      </div>
+      )}
     </div>
   );
 };
