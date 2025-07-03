@@ -1,11 +1,14 @@
 import { useReserva } from "../context/ReservaContext";
 import { useNavigate } from "react-router-dom";
 
+
+
 const ResumenReserva = () => {
   const {
     servicioSeleccionado,
     colaboradorSeleccionado,
-    sucursalSeleccionada, 
+    sucursalSeleccionada,
+    horariosSeleccionados,
   } = useReserva();
 
   console.log("sucursal", sucursalSeleccionada.name)
@@ -48,6 +51,25 @@ const ResumenReserva = () => {
           </div>
         </>
       )}
+      {horariosSeleccionados && horariosSeleccionados.length > 0 && (
+        <>
+          <hr className="my-3" />
+          <div className="d-flex align-items-center gap-2">
+            <i className="bi bi-clock"></i>
+            <div>
+              <div className="fw-semibold">Horario</div>
+              <div className="text-muted small">
+                {new Date(horariosSeleccionados[0].startTime).toLocaleString('es-ES', {
+                  weekday: 'short',
+                  hour: '2-digit',
+                  minute: '2-digit'
+                })}
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+
 
       <hr />
       <div className="d-flex justify-content-between align-items-center mt-3">
@@ -59,11 +81,24 @@ const ResumenReserva = () => {
 
       <button
         className="btn btn-primary w-100 mt-3"
-        onClick={() => navigate("/reserva/horario")}
+        onClick={() => {
+          if (!servicioSeleccionado) {
+            navigate("/reserva/servicios");
+          } else if (!colaboradorSeleccionado) {
+            navigate("/reserva/equipo");
+          } else if (!horariosSeleccionados || horariosSeleccionados.length === 0) {
+            navigate("/reserva/horario");
+          } else {
+            navigate("/reserva/confirmar");
+          }
+        }}
       >
         Continuar
       </button>
+      
+
     </div>
+    
   );
 };
 
