@@ -7,6 +7,7 @@ import ReservaServicios from './componentes/ResevaServicios.jsx';
 import Test2 from './componentes/test2';
 import ReservaTurno from './componentes/ReservaTurno.jsx';
 import ReservaEquipo from './componentes/ReservaEquipo';
+import CrearReservaAdmin from './componentes/CrearReservaAdmin';
 import './styles/global.css';
 
 import { Routes, Route, Navigate } from 'react-router-dom';
@@ -26,6 +27,7 @@ function App() {
         <Route path="citas" element={<TurnosCalendar />} />
         <Route path="servicios" element={<Test2 />} />
         <Route path="empleados" element={<Test2 />} />
+        <Route path="reserva" element={<CrearReservaAdmin />} />
       </Route>
       {/* Rutas dentro del layout de Reserva */}
       <Route path="/reserva" element={<ReservaTurno />}>

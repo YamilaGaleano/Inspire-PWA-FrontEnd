@@ -6,6 +6,7 @@ const menuItems = [
   { to: '/admin/citas', icon: <FaCalendarAlt />, label: 'Citas' },
   { to: '/admin/servicios', icon: <FaCut />, label: 'Servicios' },
   { to: '/admin/empleados', icon: <FaUser />, label: 'Empleados' },
+  { to: '/admin/reserva', icon: <FaUser />, label: 'Crear Reserva' },
 ];
 
 const SideBar = ({ onSelect }) => (
