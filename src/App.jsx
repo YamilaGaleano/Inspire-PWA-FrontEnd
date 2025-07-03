@@ -7,6 +7,7 @@ import ReservaServicios from './componentes/ResevaServicios.jsx';
 import Test2 from './componentes/test2';
 import ReservaTurno from './componentes/ReservaTurno.jsx';
 import ReservaEquipo from './componentes/ReservaEquipo';
+import ReservaConfirmar from './componentes/ReservaConfirmar.jsx';
 import './styles/global.css';
 
 import { Routes, Route, Navigate } from 'react-router-dom';
@@ -33,7 +34,7 @@ function App() {
         <Route path="servicios" element={<ReservaServicios />} />
         <Route path="equipo" element={<ReservaEquipo  />} />
         <Route path="horario" element={<ReservaHorario />} />
-        <Route path="confirmar"  element={<Test2 />} />
+        <Route path="/reserva/confirmar" element={<ReservaConfirmar />} />
       </Route>
     </Routes>
   );
