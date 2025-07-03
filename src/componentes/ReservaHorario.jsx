@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useReserva } from "../context/ReservaContext";
+import { useNavigate } from "react-router-dom";
 
 // Utilidad para generar fechas desde hoy hasta +60 días
 const getNextNDays = (n) => {
@@ -25,6 +26,7 @@ const ReservaHorario = () => {
   const [fechaSeleccionada, setFechaSeleccionada] = useState(fechas[0]);
   const { colaboradorSeleccionado, servicioSeleccionado, horarios, setHorarios, horariosSeleccionados, setHorariosSeleccionados } = useReserva();
   const apiUrl = import.meta.env.VITE_API_URL;
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetch(
@@ -34,7 +36,7 @@ const ReservaHorario = () => {
       .then((data) => {
         console.log("fechaSeleccionada:", fechaSeleccionada.toISOString());
         console.log("Datos obtenidos:", data);
-        
+
         if (data.codigo === 200) {
           // data.appointmentSlots es un array de arrays
           setHorarios(data.appointmentSlots);
@@ -43,7 +45,7 @@ const ReservaHorario = () => {
           setHorarios([]);
         }
       }
-    ).catch((err) => console.error("Error en fetch:", err));
+      ).catch((err) => console.error("Error en fetch:", err));
   }, [colaboradorSeleccionado, servicioSeleccionado, fechaSeleccionada]);
 
   return (
