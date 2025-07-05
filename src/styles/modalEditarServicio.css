@@ -1,0 +1,42 @@
+/* ModalEditarServicio Styles */
+
+/* Aumenta el tamaño del modal */
+.modal-dialog {
+  max-width: 600px;
+}
+
+/* Mejora el espaciado entre los inputs */
+.modal-body .form-control {
+  margin-bottom: 1rem;
+}
+
+/* Mejora el estilo del título */
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Alinea los botones y les da separación */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Botón primario más vistoso */
+.modal-footer .btn-primary {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+/* Botón de cancelar más suave */
+.modal-footer .btn-secondary {
+  background-color: #6c757d;
+  border-color: #6c757d;
+}
+
+/* Mejora la separación del modal en pantalla */
+.modal-content {
+  padding: 1rem;
+  border-radius: 0.75rem;
+}
