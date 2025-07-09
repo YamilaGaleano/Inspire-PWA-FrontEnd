@@ -66,7 +66,7 @@ const ModalCrearReserva = ({ show, handleClose }) => {
   }, [sucursalSeleccionada, servicioSeleccionado]);
 
   useEffect(() => {
-    if (!sucursalSeleccionada || !colaboradorSeleccionado || !servicioSeleccionado) return;
+    if (!sucursalSeleccionada || !colaboradorSeleccionado || !servicioSeleccionado || !diaSeleccionado) return;
 
     const fechaActual = new Date().toISOString().split("T")[0]; // formato YYYY-MM-DD
     const fecha = diaSeleccionado || fechaActual;
@@ -83,7 +83,7 @@ const ModalCrearReserva = ({ show, handleClose }) => {
         }
       });
 
-  }, [sucursalSeleccionada, colaboradorSeleccionado, servicioSeleccionado]);
+  }, [diaSeleccionado]);
 
   useEffect(() => {
     if (!diaSeleccionado) return;
@@ -102,44 +102,56 @@ const ModalCrearReserva = ({ show, handleClose }) => {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    const payload = {
-      servicioId: servicioSeleccionado?.id,
-      colaboradorId: colaboradorSeleccionado?.id,
-      fecha: diaSeleccionado,
-      hora: horaSeleccionada,
-      cliente,
-      formaPago,
-      franchiseId: sucursalSeleccionada?.id,
-    };
+  e.preventDefault();
+  setLoading(true);
 
-    try {
-      const response = await fetch(`${apiUrl}/api/Appointment/FinalizeAppointment`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await response.json();
+  const slotSeleccionado = slots.find(s => s.startTime === horaSeleccionada);
 
-      if (response.ok) {
-        setMensaje(data.mensaje || "Reserva creada");
-        setTipoMensaje("success");
-        setTimeout(() => {
-          resetReserva();
-          handleClose();
-        }, 2000);
-      } else {
-        setMensaje(data.mensaje || "Error al crear reserva");
-        setTipoMensaje("danger");
-      }
-    } catch {
-      setMensaje("Error al conectar con el servidor");
-      setTipoMensaje("danger");
-    } finally {
-      setLoading(false);
-    }
+  if (!slotSeleccionado?.id) {
+    setMensaje("No se pudo encontrar el slot seleccionado");
+    setTipoMensaje("danger");
+    setLoading(false);
+    return;
+  }
+
+  const payload = {
+    name: `${cliente.nombre} ${cliente.apellido}`,
+    email: cliente.email,
+    phone: cliente.telefono,
+    serviceId: servicioSeleccionado.id,
+    franchiseId: sucursalSeleccionada.id,
+    appointmentSlots: [slotSeleccionado.id],
+    collaboratorId: colaboradorSeleccionado.id,
+    isPaid: formaPago === "online"
   };
+
+  try {
+    const response = await fetch(`${apiUrl}/api/Appointment/FinalizeAppointment`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      setMensaje(data.mensaje || "Reserva creada");
+      setTipoMensaje("success");
+      setTimeout(() => {
+        resetReserva();
+        handleClose();
+      }, 2000);
+    } else {
+      setMensaje(data.mensaje || "Error al crear reserva");
+      setTipoMensaje("danger");
+    }
+  } catch {
+    setMensaje("Error al conectar con el servidor");
+    setTipoMensaje("danger");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <Modal show={show} onHide={handleClose} size="lg" centered>
