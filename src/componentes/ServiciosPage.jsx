@@ -15,14 +15,12 @@ const ServiciosPage = () => {
     const [showModalCrear, setShowModalCrear] = useState(false);
 
     const apiUrl = import.meta.env.VITE_API_URL;
-    const franchiseId = localStorage.getItem('franchiseId');
 
     useEffect(() => {
-        if (!franchiseId) return;
-
-        fetch(`${apiUrl}/api/Service/GetByFranchiseId/${franchiseId}`)
+        fetch(`${apiUrl}/api/Service/getAll`)
             .then(res => res.json())
             .then(data => {
+                console.log(data.servicios); // <-- Ver si vienen los nombres
                 if (data.codigo === 200) {
                     setServicios(data.servicios);
                 } else {
@@ -30,7 +28,7 @@ const ServiciosPage = () => {
                 }
             })
             .catch(err => console.error("Error al obtener servicios:", err));
-    }, [franchiseId]);
+    }, []);
 
     const abrirModalEliminar = (servicio) => {
         setServicioAEliminar(servicio);
@@ -71,9 +69,23 @@ const ServiciosPage = () => {
         setShowModalEditar(false);
     };
 
-    const handleServicioCreado = (nuevoServicio) => {
-        setServicios(prev => [...prev, nuevoServicio]);
+    const handleServicioCreado = async () => {
+        try {
+            const res = await fetch(`${apiUrl}/api/Service/getAll`);
+            const data = await res.json();
+
+            if (data.codigo === 200) {
+                setServicios(data.servicios);
+            } else {
+                toast.error("Error al refrescar los servicios");
+            }
+        } catch {
+            toast.error("Error al obtener los servicios actualizados");
+        }
+
+        setShowModalCrear(false);
     };
+
 
     return (
         <div className="servicios-container">
@@ -91,6 +103,8 @@ const ServiciosPage = () => {
                         <th className="numeric">Precio</th>
                         <th className="numeric">Duración</th>
                         <th className="numeric">Comisión</th>
+                        <th>Franquicia</th>
+                        <th>Colaboradores</th>
                         <th>Acciones</th>
                     </tr>
                 </thead>
@@ -103,21 +117,29 @@ const ServiciosPage = () => {
                             <td className="numeric">
                                 {s.comission > 0 ? `${s.comission}%` : "Sin comisión"}
                             </td>
+                            <td>{s.franchiseName}</td>
                             <td>
-                                <Button
-                                    className="me-2 action-btn btn-editar"
-                                    size="sm"
-                                    onClick={() => handleEditar(s)}
-                                >
-                                    <FaEdit className="me-1" /> Editar
-                                </Button>
-                                <Button
-                                    className="action-btn btn-eliminar"
-                                    size="sm"
-                                    onClick={() => abrirModalEliminar(s)}
-                                >
-                                    <FaTrash className="me-1" /> Eliminar
-                                </Button>
+                                {s.userNames && s.userNames.length > 0
+                                    ? s.userNames.join(', ')
+                                    : "Sin colaboradores"}
+                            </td>
+                            <td>
+                                <div className="d-flex flex-wrap gap-2">
+                                    <Button
+                                        className="action-btn btn-editar"
+                                        size="sm"
+                                        onClick={() => handleEditar(s)}
+                                    >
+                                        <FaEdit className="me-1" /> Editar
+                                    </Button>
+                                    <Button
+                                        className="action-btn btn-eliminar"
+                                        size="sm"
+                                        onClick={() => abrirModalEliminar(s)}
+                                    >
+                                        <FaTrash className="me-1" /> Eliminar
+                                    </Button>
+                                </div>
                             </td>
                         </tr>
                     ))}
