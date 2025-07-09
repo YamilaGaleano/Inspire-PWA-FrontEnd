@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Table, Form, Button } from 'react-bootstrap';
+import { FaPlus } from 'react-icons/fa';
+import ModalCrearReserva from './ModalCrearReserva';
 import '../styles/ServiciosPage.css';
 import { toast } from 'react-toastify';
 
@@ -8,6 +10,7 @@ const HistorialReservas = () => {
   const [filtroFecha, setFiltroFecha] = useState('');
   const [filtroBarbero, setFiltroBarbero] = useState('');
   const [filtroServicio, setFiltroServicio] = useState('');
+   const [showModalCrear, setShowModalCrear] = useState(false);
   const apiUrl = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
@@ -79,7 +82,12 @@ const HistorialReservas = () => {
         <Button variant="primary" onClick={handleFiltrar}>
           Filtrar
         </Button>
+
+        <Button variant="success" onClick={() => setShowModalCrear(true)}>
+        <FaPlus className="me-2" /> Crear Reserva
+        </Button>
       </Form>
+
 
       <Table bordered hover responsive className="servicios-table">
         <thead className="table-header">
@@ -109,6 +117,15 @@ const HistorialReservas = () => {
           )}
         </tbody>
       </Table>
+
+            {/* Modal para crear reserva */}
+      <ModalCrearReserva
+        show={showModalCrear}
+        handleClose={() => {
+          setShowModalCrear(false);
+          obtenerReservas(); // refresca la tabla al cerrar el modal
+        }}
+      />
     </div>
   );
 };
