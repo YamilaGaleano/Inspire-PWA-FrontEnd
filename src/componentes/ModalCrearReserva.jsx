@@ -68,7 +68,10 @@ const ModalCrearReserva = ({ show, handleClose }) => {
   useEffect(() => {
     if (!sucursalSeleccionada || !colaboradorSeleccionado || !servicioSeleccionado) return;
 
-    fetch(`${apiUrl}/api/Agenda/Available-Slots?collaboratorId=${colaboradorSeleccionado.id}&serviceId=${servicioSeleccionado.id}`)
+    const fechaActual = new Date().toISOString().split("T")[0]; // formato YYYY-MM-DD
+    const fecha = diaSeleccionado || fechaActual;
+
+    fetch(`${apiUrl}/api/Agenda/Available-Slots?collaboratorId=${colaboradorSeleccionado.id}&serviceId=${servicioSeleccionado.id}&date=${fecha}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.codigo === 200) {
@@ -79,6 +82,7 @@ const ModalCrearReserva = ({ show, handleClose }) => {
           setDiaSeleccionado(fechas[0]?.startTime.split("T")[0]);
         }
       });
+
   }, [sucursalSeleccionada, colaboradorSeleccionado, servicioSeleccionado]);
 
   useEffect(() => {
