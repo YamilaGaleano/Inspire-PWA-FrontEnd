@@ -13,6 +13,7 @@ import './styles/global.css';
 
 import { Routes, Route, Navigate } from 'react-router-dom';
 import ReservaHorario from './componentes/ReservaHorario.jsx';
+import ColaboradoresPage from './componentes/AdminColaboradores/ColaboradoresPage.jsx';
 
 function App() {
   return (
@@ -27,7 +28,7 @@ function App() {
         <Route path="inicio" element={<Test2 />} />
         <Route path="citas" element={<TurnosCalendar />} />
         <Route path="servicios" element={<ServiciosPage />} />
-        <Route path="empleados" element={<Test2 />} />
+        <Route path="empleados" element={<ColaboradoresPage />} />
       </Route>
       {/* Rutas dentro del layout de Reserva */}
       <Route path="/reserva" element={<ReservaTurno />}>
