@@ -10,7 +10,7 @@ const HistorialReservas = () => {
   const [filtroFecha, setFiltroFecha] = useState('');
   const [filtroBarbero, setFiltroBarbero] = useState('');
   const [filtroServicio, setFiltroServicio] = useState('');
-   const [showModalCrear, setShowModalCrear] = useState(false);
+  const [showModalCrear, setShowModalCrear] = useState(false);
   const apiUrl = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
