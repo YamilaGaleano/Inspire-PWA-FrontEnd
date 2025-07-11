@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Table, Button, Modal } from "react-bootstrap";
-import { FaPlus, FaEdit, FaTrash } from "react-icons/fa";
+import { FaPlus, FaEdit, FaTrash, FaBuilding } from "react-icons/fa";
 
 const ColaboradoresPage = () => {
   const [colaboradores, setColaboradores] = useState([]);
@@ -61,6 +61,12 @@ const ColaboradoresPage = () => {
     }
 
     setShowModalCrear(false);
+  };
+
+  const handleAsignar = (colaborador) => {
+    setColaboradorSeleccionado(colaborador);
+    console.log("Asignar sucursal para:", colaborador);
+    // Mostrar y abrir modal para asignar sucursal
   };
 
   // confirmación de eliminar y fetch a api para eliminar
@@ -133,6 +139,13 @@ const ColaboradoresPage = () => {
                     onClick={() => handleEliminar(c)}
                   >
                     <FaTrash className="me-1" /> Eliminar
+                  </Button>
+                  <Button
+                    className="action-btn btn-asignar"
+                    size="sm"
+                    onClick={() => handleAsignar(c)}
+                  >
+                    <FaBuilding className="me-1" /> Asignar sucursal
                   </Button>
                 </div>
               </td>
