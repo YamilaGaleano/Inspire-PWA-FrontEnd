@@ -1,0 +1,56 @@
+.contenedor {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+  font-family: sans-serif;
+}
+
+.fechas {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.fecha {
+  min-width: 100px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  background-color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fecha:hover {
+  background-color: #f0f0f0;
+}
+
+.seleccionada {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.horarios {
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.horario {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.horario:hover {
+  background-color: #f0f8ff;
+}
