@@ -10,6 +10,7 @@ import ReservaEquipo from './componentes/ReservaEquipo';
 import ReservaConfirmar from './componentes/ReservaConfirmar.jsx';
 import ServiciosPage from "./componentes/ServiciosPage";
 import HistorialReservas from "./componentes/HistorialReservas.jsx";
+import SucursalesAdmin from "./componentes/SucursalesAdmin.jsx";
 import './styles/global.css';
 
 import { Routes, Route, Navigate } from 'react-router-dom';
@@ -30,6 +31,7 @@ function App() {
         <Route path="citas" element={<HistorialReservas />} />
         <Route path="servicios" element={<ServiciosPage />} />
         <Route path="empleados" element={<ColaboradoresPage />} />
+        <Route path="sucursales" element={<SucursalesAdmin />} />
       </Route>
       {/* Rutas dentro del layout de Reserva */}
       <Route path="/reserva" element={<ReservaTurno />}>

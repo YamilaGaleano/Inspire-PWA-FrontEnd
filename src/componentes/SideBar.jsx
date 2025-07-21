@@ -1,4 +1,4 @@
-import { FaHome, FaCalendarAlt, FaCut, FaUser } from 'react-icons/fa';
+import { FaHome, FaCalendarAlt, FaCut, FaUser, FaBuilding } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
 
 const menuItems = [
@@ -6,6 +6,7 @@ const menuItems = [
   { to: '/admin/citas', icon: <FaCalendarAlt />, label: 'Citas' },
   { to: '/admin/servicios', icon: <FaCut />, label: 'Servicios' },
   { to: '/admin/empleados', icon: <FaUser />, label: 'Empleados' },
+  { to: '/admin/sucursales', icon: <FaBuilding />, label: 'Sucursales' },
 ];
 
 const SideBar = ({ onSelect }) => (
