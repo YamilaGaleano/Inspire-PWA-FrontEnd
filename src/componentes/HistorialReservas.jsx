@@ -107,7 +107,7 @@ const obtenerReservas = async () => {
   return (
     <div className="servicios-container">
       <div className="servicios-header mb-3">
-        <h2>Reservas</h2>
+        <h2>Historial de Reservas</h2>
       </div>
 
       <Form className="d-flex align-items-end gap-3 mb-4 flex-wrap">
