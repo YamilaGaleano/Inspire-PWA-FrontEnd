@@ -3,12 +3,15 @@ import { Calendar, momentLocalizer } from 'react-big-calendar';
 import moment from 'moment';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { Modal, Button } from 'react-bootstrap';
+import '../styles/Agenda.css';
+
 
 const localizer = momentLocalizer(moment);
 
 const Agenda = () => {
   const [eventos, setEventos] = useState([]);
   const [eventoSeleccionado, setEventoSeleccionado] = useState(null);
+  const [vistaActual, setVistaActual] = useState('week'); // 👈 Estado para controlar la vista activa
   const apiUrl = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
@@ -85,6 +88,8 @@ const Agenda = () => {
         startAccessor="start"
         endAccessor="end"
         defaultView="week"
+        view={vistaActual} // 👈 Vista controlada
+        onView={setVistaActual} // 👈 Cambia vista al hacer clic en los botones
         views={['month', 'week', 'day']}
         style={{ height: '100%' }}
         onSelectEvent={handleSelectEvent}
