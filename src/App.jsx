@@ -4,7 +4,7 @@ import Login from './componentes/Login';
 import Inicio from './componentes/Inicio';
 import TurnosCalendar from './componentes/TurnosCalendar';
 import ReservaServicios from './componentes/ResevaServicios.jsx';
-import Test2 from './componentes/test2';
+import Agenda from './componentes/Agenda.jsx';
 import ReservaTurno from './componentes/ReservaTurno.jsx';
 import ReservaEquipo from './componentes/ReservaEquipo';
 import ReservaConfirmar from './componentes/ReservaConfirmar.jsx';
@@ -26,7 +26,7 @@ function App() {
       {/* Rutas dentro del layout de Admin */}
       <Route path="/Admin" element={<Dashboard />}>
         <Route index element={<Navigate to="inicio" />} />
-        <Route path="inicio" element={<Test2 />} />
+        <Route path="inicio" element={<Agenda />} />
         <Route path="citas" element={<HistorialReservas />} />
         <Route path="servicios" element={<ServiciosPage />} />
         <Route path="empleados" element={<ColaboradoresPage />} />
