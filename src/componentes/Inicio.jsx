@@ -7,6 +7,7 @@ import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import Spinner from 'react-bootstrap/Spinner'; // ✅ Spinner de Bootstrap
 import { useNavigate, Link } from 'react-router-dom';
+import { FaStar, FaStarHalfAlt, FaRegStar } from 'react-icons/fa';
 
 import logoEjemplo from "../assets/logoejemplo.webp";
 import ejemploSucursal from "../assets/ejemploSucursal.jpg";
@@ -46,6 +47,26 @@ const Inicio = () => {
       .finally(() => setIsLoading(false)); // termina de cargar
   }, []);
 
+  const renderStars = (rating) => {
+  const stars = [];
+  const fullStars = Math.floor(rating);
+  const hasHalfStar = rating % 1 >= 0.5;
+  const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+
+  for (let i = 0; i < fullStars; i++) {
+    stars.push(<FaStar key={`full-${i}`} color="#ffc107" />);
+  }
+  if (hasHalfStar) {
+    stars.push(<FaStarHalfAlt key="half" color="#ffc107" />);
+  }
+  for (let i = 0; i < emptyStars; i++) {
+    stars.push(<FaRegStar key={`empty-${i}`} color="#ffc107" />);
+  }
+
+  return stars;
+};
+
+
   return (
     <>
       <Container className="text-center">
@@ -75,6 +96,16 @@ const Inicio = () => {
                         Dirección: {sucursal.address}<br />
                         Teléfono: {sucursal.phone}
                       </Card.Text>
+                                            
+                      {sucursal.rating ? (
+                        <div className="mb-2 d-flex align-items-center">
+                          {renderStars(parseFloat(sucursal.rating))}
+                          <span className="ms-2">({parseFloat(sucursal.rating).toFixed(1)})</span>
+                        </div>
+                      ) : (
+                        <div className="mb-2 text-muted">Sin calificaciones</div>
+                      )}
+
                       <Button
                         variant="dark"
                         onClick={() => {
