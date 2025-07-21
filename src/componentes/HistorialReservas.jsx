@@ -15,6 +15,7 @@ const HistorialReservas = () => {
   const [barberos, setBarberos] = useState([]);
   const [servicios, setServicios] = useState([]);
   const [showModalCrear, setShowModalCrear] = useState(false);
+  const [mensajeError, setMensajeError] = useState("No hay reservas"); 
 
   const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -83,9 +84,13 @@ const obtenerReservas = async () => {
     const response = await fetch(`${apiUrl}/api/Appointment/GetAppointmentsFiltered?${params.toString()}`);
     const data = await response.json();
 
+    console.log("data", data);
     if (data.codigo === 200) {
       setReservas(data.appointmentSlots || []);
-    } else {
+    } else if(data.codigo === 400){
+      setReservas([]);
+      setMensajeError(data.mensaje);
+    }else{
       toast.error(data.mensaje || 'Error al obtener reservas');
     }
   } catch (error) {
@@ -184,7 +189,7 @@ const obtenerReservas = async () => {
   <tbody>
     {reservas.length === 0 ? (
       <tr>
-        <td colSpan="6" className="text-center">No hay reservas</td>
+        <td colSpan="6" className="text-center">{mensajeError}</td>
       </tr>
     ) : (
       reservas.map((r) => (
