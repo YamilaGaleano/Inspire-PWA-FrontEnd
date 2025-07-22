@@ -10,7 +10,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { FaStar, FaStarHalfAlt, FaRegStar } from 'react-icons/fa';
 
 import logoEjemplo from "../assets/logoejemplo.webp";
-import ejemploSucursal from "../assets/ejemploSucursal.jpg";
+// import ejemploSucursal from "../assets/ejemploSucursal.jpg";
 import { useReserva } from '../context/ReservaContext';
 
 const Inicio = () => {
@@ -89,7 +89,8 @@ const Inicio = () => {
               {sucursales.map((sucursal) => (
                 <Col key={sucursal.id} md={4} className="mb-4">
                   <Card>
-                    <Card.Img variant="top" src={sucursal.photo?.url || ejemploSucursal} />
+                    {/* || ejemploSucursal */}
+                    <Card.Img variant="top" src={sucursal.photo?.url} />
                     <Card.Body>
                       <Card.Title>{sucursal.name}</Card.Title>
                       <Card.Text>
