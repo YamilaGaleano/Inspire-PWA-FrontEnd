@@ -68,3 +68,8 @@
   background-color: #007bff;
   color: white;
 }
+
+.dia-inhabilitado {
+  pointer-events: none; /* evita clics */
+  opacity: 0.5;
+}

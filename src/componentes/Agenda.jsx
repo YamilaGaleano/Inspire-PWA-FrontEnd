@@ -3,8 +3,6 @@ import { Calendar, momentLocalizer } from 'react-big-calendar';
 import moment from 'moment';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { Modal, Button } from 'react-bootstrap';
-import '../styles/Agenda.css';
-
 
 const localizer = momentLocalizer(moment);
 
@@ -12,6 +10,9 @@ const Agenda = () => {
   const [eventos, setEventos] = useState([]);
   const [eventoSeleccionado, setEventoSeleccionado] = useState(null);
   const [vistaActual, setVistaActual] = useState('week'); // 👈 Estado para controlar la vista activa
+  // NUEVO: estado de la fecha visible
+const [fechaActual, setFechaActual] = useState(new Date());
+
   const apiUrl = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
@@ -81,19 +82,39 @@ const Agenda = () => {
 
   return (
     <div style={{ height: '85vh', padding: '1rem' }}>
-      <h2 className="mb-3">Agenda del barbero</h2>
+      <h2 className="mb-3">Agenda</h2>
       <Calendar
-        localizer={localizer}
-        events={eventos}
-        startAccessor="start"
-        endAccessor="end"
-        defaultView="week"
-        view={vistaActual} // 👈 Vista controlada
-        onView={setVistaActual} // 👈 Cambia vista al hacer clic en los botones
-        views={['month', 'week', 'day']}
-        style={{ height: '100%' }}
-        onSelectEvent={handleSelectEvent}
-      />
+  localizer={localizer}
+  events={eventos}
+  startAccessor="start"
+  endAccessor="end"
+  defaultView="week"
+  view={vistaActual}
+  onView={setVistaActual}
+  views={['month', 'week', 'day']}
+  date={fechaActual}
+  onNavigate={(date) => setFechaActual(date)}
+  onSelectEvent={handleSelectEvent}
+  style={{ height: '100%' }}
+  min={new Date(1970, 1, 1, 10, 0, 0)}
+  max={new Date(1970, 1, 1, 20, 1, 0)}
+  dayPropGetter={(date) => {
+    if (date.getDay() === 0) {
+      return {
+        className: 'dia-inhabilitado',
+        style: {
+          backgroundColor: '#f8f9fa',
+          textDecoration: 'line-through',
+          color: '#888'
+        }
+      };
+    }
+    return {};
+  }}
+/>
+
+
+
 
       <Modal show={!!eventoSeleccionado} onHide={handleCloseModal}>
         <Modal.Header closeButton>
