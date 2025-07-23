@@ -48,21 +48,21 @@ const ModalEditarColaborador = ({
 
       if (data.codigo === 200) {
         onColaboradorActualizado({ ...formData });
-        toast.success("Colaborador actualizado correctamente");
+        toast.success("Usuario actualizado correctamente");
         handleClose();
       } else {
         toast.error(data.mensaje || "Ocurrió un error");
       }
     } catch (error) {
-      console.error("Error al actualizar servicio:", error);
-      toast.error("Ocurrió un error al actualizar el servicio");
+      console.error("Error al actualizar usuario:", error);
+      toast.error("Ocurrió un error al actualizar el usuario");
     }
   };
 
   return (
     <Modal show={show} onHide={handleClose} centered size="lg">
       <Modal.Header closeButton>
-        <Modal.Title>Editar Colaborador</Modal.Title>
+        <Modal.Title>Editar Usuario</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form onSubmit={handleSubmit}>

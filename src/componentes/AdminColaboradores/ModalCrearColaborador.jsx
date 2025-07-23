@@ -95,14 +95,11 @@ const ModalCrearColaborador = ({ show, handleClose, onColaboradorCreado }) => {
 
     
     e.preventDefault();
-    const colaboradorNuevo = {
+    const usuarioNuevo = {
       ...formData,
       photoOnlyFront: null,
       id: 0,
     };
-
-    console.log("Datos del colaborador a crear:", colaboradorNuevo);
-    //console.log("Base64 de la foto:", formData.newphoto64);
 
     try {
       const res = await fetch(`${apiUrl}/api/User/Create`, {
@@ -111,27 +108,27 @@ const ModalCrearColaborador = ({ show, handleClose, onColaboradorCreado }) => {
           "Content-Type": "application/json",
           Authorization: `Bearer ${sessionStorage.getItem("token")}`,
         },
-        body: JSON.stringify(colaboradorNuevo),
+        body: JSON.stringify(usuarioNuevo),
       });
 
       const data = await res.json();
 
       if (data.codigo === 200) {
         onColaboradorCreado();
-        toast.success("Colaborador creado correctamente");
+        toast.success("Usuario creado correctamente");
         handleClose();
       } else {
         toast.error(data.mensaje || "Ocurrio un error");
       }
     } catch (error) {
-      toast.error("Ocurrio un error al crear el colaborador");
+      toast.error("Ocurrio un error al crear el usuario");
     }
   };
 
   return (
     <Modal show={show} onHide={handleClose} centered size="lg">
       <Modal.Header closeButton>
-        <Modal.Title>Nuevo Colaborador</Modal.Title>
+        <Modal.Title>Nuevo Usuario</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form onSubmit={handleSubmit}>

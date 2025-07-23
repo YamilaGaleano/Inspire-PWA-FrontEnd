@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
-import { Form, Button, Row, Col, Image } from "react-bootstrap";
+import { set } from "date-fns";
+import { useEffect, useState } from "react";
+import { Form, Button, Row, Col, Image, Modal } from "react-bootstrap";
 import { toast } from "react-toastify";
 
 const PerfilUsuario = () => {
@@ -11,7 +12,19 @@ const PerfilUsuario = () => {
     password: "",
   });
   const [previewPhoto, setPreviewPhoto] = useState(null);
+  const [showPhotoModal, setShowPhotoModal] = useState(false);
+  const [newPhotoFile, setNewPhotoFile] = useState(null);
+  const [previewNewPhoto, setPreviewNewPhoto] = useState(null);
+
   const userId = sessionStorage.getItem("user");
+
+  const toBase64 = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = (error) => reject(error);
+    });
 
   useEffect(() => {
     fetch(`${apiUrl}/api/User/GetById/${userId}`, {
@@ -22,7 +35,6 @@ const PerfilUsuario = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        console.log("Perfil cargado:", data);
         if (data.codigo == 200) {
           setUsuario({ ...data.usuario });
           if (data.usuario.photo)
@@ -42,8 +54,43 @@ const PerfilUsuario = () => {
     setUsuario((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handlePhotoChange = (e) => {
-    // Img a Base64 y api endpoint para editar foto
+  const handlePhotoClick = () => {
+    setShowPhotoModal(true);
+  };
+
+  const handlePhotoInputChange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const base64 = await toBase64(file);
+    setNewPhotoFile(base64);
+    setPreviewNewPhoto(base64);
+  };
+
+  const handlePhotoConfirm = () => {
+    if (!newPhotoFile) return;
+    fetch(`${apiUrl}/api/User/Update/${userId}/Image`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${sessionStorage.getItem("token")}`,
+      },
+      body: JSON.stringify(newPhotoFile),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.codigo === 200) {
+          setPreviewPhoto(newPhotoFile);
+          toast.success("Foto actualizada correctamente");
+        } else {
+          toast.error(data.mensaje || "Error al actualizar foto");
+        }
+      })
+      .catch(() => toast.error("Error al actualizar foto"));
+
+    setShowPhotoModal(false);
+    setNewPhotoFile(null);
+    setPreviewNewPhoto(null);
   };
 
   const handleSubmit = (e) => {
@@ -80,13 +127,10 @@ const PerfilUsuario = () => {
                   roundedCircle
                   width={100}
                   height={100}
+                  onClick={handlePhotoClick}
+                  style={{ cursor: "pointer", border: "2px solid #ccc" }}
                 />
               </div>
-              <Form.Control
-                type="file"
-                accept="image/*"
-                onChange={handlePhotoChange}
-              />
             </Form.Group>
           </Col>
           <Col md={8}>
@@ -119,7 +163,7 @@ const PerfilUsuario = () => {
             </Form.Group>
 
             <Form.Group>
-              <Form.Label>Contraseña</Form.Label>
+              <Form.Label>Nueva Contraseña</Form.Label>
               <Form.Control
                 name="password"
                 type="password"
@@ -134,6 +178,45 @@ const PerfilUsuario = () => {
           Guardar cambios
         </Button>
       </Form>
+
+      {/* Modal para cambiar foto de perfil */}
+      <Modal
+        show={showPhotoModal}
+        onHide={() => setShowPhotoModal(false)}
+        centered
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>Cambiar Foto de Perfil</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Form.Group>
+            <Form.Label>Selecciona una nueva foto</Form.Label>
+            <Form.Control
+              type="file"
+              accept="image/*"
+              onChange={handlePhotoInputChange}
+            />
+          </Form.Group>
+          {previewNewPhoto && (
+            <div className="mt-3">
+              <Image
+                src={previewNewPhoto}
+                roundedCircle
+                width={120}
+                height={120}
+              />
+            </div>
+          )}
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={() => setShowPhotoModal(false)}>
+            Cancelar
+          </Button>
+          <Button variant="primary" onClick={handlePhotoConfirm}>
+            Confirmar
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </div>
   );
 };
