@@ -16,6 +16,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import ReservaHorario from './componentes/ReservaHorario.jsx';
 import ColaboradoresPage from './componentes/AdminColaboradores/ColaboradoresPage.jsx';
 import PerfilUsuario from './componentes/PerfilUsuario.jsx';
+import ReviewForm from './componentes/ReviewForm.jsx';
 
 function App() {
   return (
@@ -41,6 +42,8 @@ function App() {
         <Route path="horario" element={<ReservaHorario />} />
         <Route path="/reserva/confirmar" element={<ReservaConfirmar />} />
       </Route>
+
+      <Route path="/review/:appointmentId" element={<ReviewForm />} />
     </Routes>
   );
 }
