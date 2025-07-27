@@ -21,7 +21,10 @@ fetch(`${apiUrl}/api/Login`, {
 .then(r => r.json()).then(data => {
   console.log("data", data);
   if (data.codigo === 200) {
+    sessionStorage.setItem("token", data.token);
+    sessionStorage.setItem("user", JSON.stringify(data.usuario.id));
     navigate("/Admin");
+
   } else {
     setErrorLogin(true);
     setErrorMsj(data.mensaje)
