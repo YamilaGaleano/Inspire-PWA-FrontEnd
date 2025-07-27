@@ -5,9 +5,6 @@ import ModalCrearColaborador from "./ModalCrearColaborador";
 import ModalEditarColaborador from "./ModalEditarColaborador";
 import { toast } from "react-toastify";
 
-//generalizar estilos
-import "../../styles/ServiciosPage.css";
-
 const ColaboradoresPage = () => {
   const [colaboradores, setColaboradores] = useState([]);
   const [showModalCrear, setShowModalCrear] = useState(false);
