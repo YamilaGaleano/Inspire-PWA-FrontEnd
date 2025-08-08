@@ -17,6 +17,9 @@ import ReservaHorario from './componentes/ReservaHorario.jsx';
 import ColaboradoresPage from './componentes/AdminColaboradores/ColaboradoresPage.jsx';
 import PerfilUsuario from './componentes/PerfilUsuario.jsx';
 import ReviewForm from './componentes/ReviewForm.jsx';
+import PaymentSuccess from './componentes/Payment/PaymentSuccess.jsx';
+import PaymentFailure from './componentes/Payment/PaymentFailure.jsx';
+import PaymentPending from './componentes/Payment/PaymentPending.jsx';
 
 function App() {
   return (
@@ -44,6 +47,9 @@ function App() {
       </Route>
 
       <Route path="/review/:appointmentId" element={<ReviewForm />} />
+      <Route path="/payment-success" element={<PaymentSuccess />} />
+      <Route path="/payment-failure" element={<PaymentFailure />} />
+      <Route path="/payment-pending" element={<PaymentPending />} />
     </Routes>
   );
 }

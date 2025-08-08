@@ -34,8 +34,8 @@ const Inicio = () => {
 
   useEffect(() => {
     setIsLoading(true); // empieza a cargar
-    // fetch(`${apiUrl}/api/Franchise`)
-    fetch(`https://inspire-api-backend-btgccedrd2d7cvdu.brazilsouth-01.azurewebsites.net/api/Franchise`)
+    fetch(`${apiUrl}/api/Franchise`)
+    //fetch(`https://inspire-api-backend-btgccedrd2d7cvdu.brazilsouth-01.azurewebsites.net/api/Franchise`)
       .then((response) => response.json())
       .then((data) => {
         if (data.codigo === 200 && data.sucursales) {
