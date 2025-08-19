@@ -1,22 +1,25 @@
 import { useEffect, useState } from "react";
 import { initMercadoPago, Wallet } from "@mercadopago/sdk-react";
 
-const MercadoPagoButton = ({ amount, description }) => {
+const MercadoPagoButton = ({ amount, description, onBeforePay }) => {
   const mercadoPagoKey = import.meta.env.VITE_MERCADO_PAGO_PUBLIC_KEY;
   const apiUrl = import.meta.env.VITE_API_URL;
   const [preferenceId, setPreferenceId] = useState(null);
 
   useEffect(() => {
+    if(!mercadoPagoKey) return;
     initMercadoPago(mercadoPagoKey);
+
+    
     const createPreference = async () => {
+
       try {
         const res = await fetch(`${apiUrl}/api/Payment/CreatePreference`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          //body: JSON.stringify({ amount, description }),
-          body: JSON.stringify({ amount: 100, description: 'test' }),
+          body: JSON.stringify({ amount, description }),
         });
 
         const data = await res.json();
@@ -34,8 +37,18 @@ const MercadoPagoButton = ({ amount, description }) => {
         );
       }
     };
+
     createPreference();
-  }, [amount, description]);
+  }, [amount, description, mercadoPagoKey]);
+
+  const handleWalletSubmit = async () => {
+    if (onBeforePay) {
+      const confirmacionOK = await onBeforePay();
+      if (confirmacionOK === false) {
+        throw new Error("Reserva no confirmada");
+      }
+    }
+  }
 
   return (
     <div style={{ alignContent: "center", width: "300px" }}>
@@ -44,6 +57,7 @@ const MercadoPagoButton = ({ amount, description }) => {
           initialization={{
             preferenceId: preferenceId,
           }}
+          onSubmit={handleWalletSubmit}
         />
       ) : (
         <p>Cargando botón de pago...</p>
