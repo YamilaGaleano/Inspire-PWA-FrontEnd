@@ -181,7 +181,7 @@ const ReservaConfirmar = () => {
             <MercadoPagoButton
               amount={servicioSeleccionado?.price}
               description={`Reserva de ${servicioSeleccionado?.name}`}
-              date={appointmentSlots[0]?.startTime}
+              appointmentDate={horariosSeleccionados[0]?.startTime}
               onBeforePay={handleConfirmar}
             />
           </div>

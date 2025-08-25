@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { initMercadoPago, Wallet } from "@mercadopago/sdk-react";
 
-const MercadoPagoButton = ({ amount, description, onBeforePay }) => {
+const MercadoPagoButton = ({ amount, description, appointmentDate, onBeforePay }) => {
   const mercadoPagoKey = import.meta.env.VITE_MERCADO_PAGO_PUBLIC_KEY;
   const apiUrl = import.meta.env.VITE_API_URL;
   const [preferenceId, setPreferenceId] = useState(null);
@@ -9,8 +9,8 @@ const MercadoPagoButton = ({ amount, description, onBeforePay }) => {
   useEffect(() => {
     if(!mercadoPagoKey) return;
     initMercadoPago(mercadoPagoKey);
+    console.log("Appointment Date:", appointmentDate);
 
-    
     const createPreference = async () => {
 
       try {
@@ -19,7 +19,7 @@ const MercadoPagoButton = ({ amount, description, onBeforePay }) => {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ amount, description }),
+          body: JSON.stringify({ amount, description, appointmentDate }),
         });
 
         const data = await res.json();
