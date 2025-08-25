@@ -28,7 +28,7 @@ const ReservaConfirmar = () => {
     if (!nombre || !email || !telefono) {
       setMensaje("Por favor completá todos los campos");
       setTipoMensaje("danger");
-      return;
+      return false;
     }
 
     const payload = {
@@ -42,7 +42,7 @@ const ReservaConfirmar = () => {
         colaboradorSeleccionado.id === "random"
           ? 0
           : colaboradorSeleccionado.id,
-      isPaid: formaPago === "online",
+      isPaid: false,
     };
 
     setLoading(true);
@@ -63,20 +63,28 @@ const ReservaConfirmar = () => {
       if (response.ok) {
         setMensaje(data.mensaje || "Reserva realizada correctamente");
         setTipoMensaje("success");
-        const franchiseId = sucursalSeleccionada.id;
-        setRedirigiendo(true);
-        setTimeout(() => {
-          resetReserva(); // Limpiás datos pero mantenés franchiseId
-          navigate(`/HomePage/${franchiseId}`);
-        }, 5000);
+
+        if (formaPago === "local") {
+          const franchiseId = sucursalSeleccionada.id;
+          setRedirigiendo(true);
+          setTimeout(() => {
+            resetReserva(); // Limpiás datos pero mantenés franchiseId
+            navigate(`/HomePage/${franchiseId}`);
+          }, 5000);
+        }
+
+        return true;
       } else {
         setMensaje(data.mensaje || "Error al crear la reserva");
         setTipoMensaje("danger");
+        return false;
       }
     } catch (err) {
       console.error("Error al confirmar:", err);
       setMensaje("Ocurrió un error al conectar con el servidor.");
       setTipoMensaje("danger");
+      return false; //para asegurar que no da problemas con el flujo de mercado pago
+
     } finally {
       setLoading(false);
     }
@@ -159,18 +167,22 @@ const ReservaConfirmar = () => {
           </div>
         </div>
 
-        <button
-          className="btn btn-primary w-100 py-2"
-          onClick={handleConfirmar}
-          disabled={loading}
-        >
-          {loading ? "Confirmando..." : "Confirmar reserva"}
-        </button>
+        {formaPago === "local" &&(
+          <button
+            className="btn btn-primary w-100 py-2"
+            onClick={handleConfirmar}
+            disabled={loading}
+          >
+            {loading ? "Confirmando..." : "Confirmar reserva"}
+          </button>
+        )}
         {formaPago === "online" && (
           <div className="mt-3">
             <MercadoPagoButton
               amount={servicioSeleccionado?.price}
               description={`Reserva de ${servicioSeleccionado?.name}`}
+              appointmentDate={horariosSeleccionados[0]?.startTime}
+              onBeforePay={handleConfirmar}
             />
           </div>
         )}
