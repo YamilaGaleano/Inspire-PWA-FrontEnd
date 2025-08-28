@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Table, Button, Modal } from 'react-bootstrap';
 import { FaPlus, FaEdit, FaTrash } from 'react-icons/fa';
-import '../styles/ServiciosPage.css';
 import ModalEditarServicio from './ModalEditarServicio';
 import ModalCrearServicio from './ModalCrearServicio';
 import { toast } from 'react-toastify';

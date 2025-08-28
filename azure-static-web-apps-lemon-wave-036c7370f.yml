@@ -16,17 +16,17 @@ jobs:
   pool:
     vmImage: ubuntu-latest
   variables:
-  - group: Azure-Static-Web-Apps-green-island-0dcc87b0f-variable-group
+  - group: Azure-Static-Web-Apps-lemon-wave-036c7370f-variable-group
   steps:
   - checkout: self
     submodules: true
+  - script: 
+      echo "VITE_API_URL=$VITE_API_URL" > .env
+    displayName: 'Generar archivo .env con VITE_API_URL'
   - task: AzureStaticWebApp@0
     inputs:
-      azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN_GREEN_ISLAND_0DCC87B0F)
-###### Repository/Build Configurations - These values can be configured to match your app requirements. ######
-# For more information regarding Static Web App workflow configurations, please visit: https://aka.ms/swaworkflowconfig
-      app_location: "/" # App source code path
+      azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN_LEMON_WAVE_036C7370F)
+      app_location: "." # App source code path
       api_location: "" # Api source code path - optional
-      output_location: "" # Built app content directory - optional
-###### End of Repository/Build Configurations ######
+      output_location: "dist" # Built app content directory - optional
 

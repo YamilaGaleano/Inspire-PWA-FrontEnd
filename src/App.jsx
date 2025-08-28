@@ -9,12 +9,17 @@ import ReservaTurno from './componentes/ReservaTurno.jsx';
 import ReservaEquipo from './componentes/ReservaEquipo';
 import ReservaConfirmar from './componentes/ReservaConfirmar.jsx';
 import ServiciosPage from "./componentes/ServiciosPage";
+import ProductosPage from "./componentes/ProductosPage";
 import HistorialReservas from "./componentes/HistorialReservas.jsx";
 import './styles/global.css';
-
 import { Routes, Route, Navigate } from 'react-router-dom';
 import ReservaHorario from './componentes/ReservaHorario.jsx';
 import ColaboradoresPage from './componentes/AdminColaboradores/ColaboradoresPage.jsx';
+import PerfilUsuario from './componentes/PerfilUsuario.jsx';
+import ReviewForm from './componentes/ReviewForm.jsx';
+import PaymentSuccess from './componentes/Payment/PaymentSuccess.jsx';
+import PaymentFailure from './componentes/Payment/PaymentFailure.jsx';
+import PaymentPending from './componentes/Payment/PaymentPending.jsx';
 
 function App() {
   return (
@@ -29,7 +34,9 @@ function App() {
         <Route path="inicio" element={<Agenda />} />
         <Route path="citas" element={<HistorialReservas />} />
         <Route path="servicios" element={<ServiciosPage />} />
+        <Route path="productos" element={<ProductosPage />} />
         <Route path="empleados" element={<ColaboradoresPage />} />
+        <Route path="perfil" element={<PerfilUsuario />} />
       </Route>
       {/* Rutas dentro del layout de Reserva */}
       <Route path="/reserva" element={<ReservaTurno />}>
@@ -39,6 +46,11 @@ function App() {
         <Route path="horario" element={<ReservaHorario />} />
         <Route path="/reserva/confirmar" element={<ReservaConfirmar />} />
       </Route>
+
+      <Route path="/review/:appointmentId" element={<ReviewForm />} />
+      <Route path="/payment-success" element={<PaymentSuccess />} />
+      <Route path="/payment-failure" element={<PaymentFailure />} />
+      <Route path="/payment-pending" element={<PaymentPending />} />
     </Routes>
   );
 }
