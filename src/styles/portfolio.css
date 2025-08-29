@@ -1,4 +1,4 @@
-/* Fondo full-bleed + contenedor centrado (como ya dejamos) */
+/* Sección full-bleed + inner centrado */
 .portfolio-section {
   background-color: #e7e4e4b2;
   padding: 2rem 0;
@@ -29,14 +29,15 @@
   font-weight: 500;
 }
 
-/* Carrusel */
+/* Carrusel (auto + manual) */
 .scroll-wrapper {
-  overflow-x: auto;                 /* el que scrollea */
+  overflow-x: auto;
   padding-bottom: 0.5rem;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;            /* ocultar barra (Firefox) */
+  scrollbar-width: none;           /* oculta barra en Firefox */
+  outline: none;
 }
-.scroll-wrapper::-webkit-scrollbar { display: none; }  /* ocultar barra (WebKit) */
+.scroll-wrapper::-webkit-scrollbar { display: none; } /* oculta barra WebKit */
 
 .scroll-container {
   display: flex;
@@ -46,10 +47,10 @@
   /* sin snap para autoscroll continuo */
 }
 
-/* Tamaños conservados */
+/* Tarjetas/imagenes: mantenemos tamaño original del portfolio */
 .card-wrapper {
   flex: 0 0 auto;
-  width: 280px;                     /* igual que antes */
+  width: 280px;                    /* tal como lo tenías */
 }
 .card-colaborador {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -66,13 +67,12 @@
   z-index: 1;
 }
 
-/* Imagen (mismo tamaño/aspect ratio que ya usabas) */
 .image-container { border-bottom: 1px solid #eee; }
 .card-colaborador img {
   width: 100%;
   height: auto;
   object-fit: cover;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 3 / 4;            /* tamaño del portfolio */
   transition: transform 0.4s ease;
   transform-origin: center;
 }

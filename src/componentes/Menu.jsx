@@ -1,12 +1,12 @@
-import { Nav } from 'react-bootstrap';
+import { Nav } from "react-bootstrap";
 
 const Menu = () => {
   return (
     <Nav className="ms-auto">
-      <Nav.Link href="#" active>Inicio</Nav.Link>
-      <Nav.Link href="#">Servicios</Nav.Link>
-      <Nav.Link href="#">Reservas</Nav.Link>
-      <Nav.Link href="#">Contacto</Nav.Link>
+      <Nav.Link href="#servicios">Servicios</Nav.Link>
+      <Nav.Link href="#colaboradores">Colaboradores</Nav.Link>
+      <Nav.Link href="#portfolio">Portfolio</Nav.Link>
+      <Nav.Link href="#ubicacion">Ubicacion</Nav.Link>
     </Nav>
   );
 };

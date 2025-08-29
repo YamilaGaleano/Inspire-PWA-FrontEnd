@@ -86,12 +86,13 @@ const Footer = () => {
           {/* Menú */}
           <Col md={3} className="footer-section border-start border-light ps-4">
             <h4>Menú</h4>
-            <ul>
-              <li><Link to="/servicios" className="text-white text-decoration-none">Servicios</Link></li>
-              <li><Link to="/colaboradores" className="text-white text-decoration-none">Colaboradores</Link></li>
-              <li><Link to="/portfolio" className="text-white text-decoration-none">Portfolio</Link></li>
-              <li><Link to="/contacto" className="text-white text-decoration-none">Contacto</Link></li>
-            </ul>
+<ul>
+  <li><a href="#servicios" className="text-white text-decoration-none">Servicios</a></li>
+  <li><a href="#colaboradores" className="text-white text-decoration-none">Colaboradores</a></li>
+  <li><a href="#portfolio" className="text-white text-decoration-none">Portfolio</a></li>
+  <li><a href="#ubicacion" className="text-white text-decoration-none">Ubicación</a></li>
+</ul>
+
           </Col>
 
           {/* Contacto */}
