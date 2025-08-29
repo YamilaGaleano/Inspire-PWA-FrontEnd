@@ -7,11 +7,11 @@ import Mapa from "./Mapa";
 const MainContent =()=>{
     return (
     <div className="mainContent">
-        <Mapa/>
         <Servicios/>
         <Colaboradores/>
-        <Resenas /> 
         <Portfolio/>
+        <Mapa/>
+        <Resenas /> 
     </div>)
 }
 

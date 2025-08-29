@@ -14,32 +14,16 @@
 
 .resenas-scroll {
   display: flex;
-  flex-wrap: nowrap;          /* asegura una fila */
+  flex-wrap: nowrap;
   overflow-x: auto;
-  overflow-y: hidden;         /* evita scroll vertical */
+  overflow-y: hidden;
   gap: 1.5rem;
-  scroll-snap-type: x mandatory;
+  column-gap: 1.5rem;
   padding: 1rem 0;
-  justify-content: flex-start; /* que no centre todo */
+  justify-content: flex-start;
+  scrollbar-width: none;
 }
-
-/* barra de scroll visible y estilizada */
-.resenas-scroll::-webkit-scrollbar {
-  height: 8px;
-}
-.resenas-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.resenas-scroll::-webkit-scrollbar-thumb {
-  background: #cfcfcf;
-  border-radius: 8px;
-}
-
-/* Firefox */
-.resenas-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #cfcfcf transparent;
-}
+.resenas-scroll::-webkit-scrollbar { display: none; }
 
 .resena-card {
   flex: 0 0 auto;
@@ -48,17 +32,17 @@
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   padding: 1.2rem;
-  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   font-family: "Segoe UI", sans-serif;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
+  outline: none;
 }
 
 .resena-card:hover {
-  transform: translateY(-6px) scale(1.03);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
 }
 
 .resena-header {
@@ -129,4 +113,9 @@
   position: relative;
   margin-left: 0.5rem;
   font-weight: 500;
+}
+
+.resena-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
 }
