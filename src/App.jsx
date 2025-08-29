@@ -44,7 +44,7 @@ function App() {
         <Route path="servicios" element={<ReservaServicios />} />
         <Route path="equipo" element={<ReservaEquipo  />} />
         <Route path="horario" element={<ReservaHorario />} />
-        <Route path="/reserva/confirmar" element={<ReservaConfirmar />} />
+        <Route path="confirmar" element={<ReservaConfirmar />} />
       </Route>
 
       <Route path="/review/:appointmentId" element={<ReviewForm />} />

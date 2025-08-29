@@ -270,6 +270,13 @@
   min-height: 500px; /* ajustá según lo que te parezca visualmente proporcional */
 }
 
+.breadcrumb-link.disabled-step {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
 
 
 

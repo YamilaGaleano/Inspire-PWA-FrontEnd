@@ -6,6 +6,7 @@ const Servicio = ({ id, name, description, price, duration }) => {
 
   const handleClick = () => {
     setServicioSeleccionado({ id, name, description, price, duration });
+    localStorage.setItem("servicioSeleccionado", JSON.stringify({ id, name, description, price, duration }));
   };
 
   return (

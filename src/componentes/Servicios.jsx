@@ -8,21 +8,28 @@ const Servicios = () => {
   const { servicios, setServicios } = useReserva();
   const apiUrl = import.meta.env.VITE_API_URL;
 
-  useEffect(() => {
-    if (id && servicios.length === 0) {
+useEffect(() => {
+    if (!id) return;
+
+    const serviciosGuardados = localStorage.getItem(`servicios_${id}`);
+    
+    if (serviciosGuardados) {
+      setServicios(JSON.parse(serviciosGuardados));
+    } else {
       fetch(`${apiUrl}/api/Service/GetByFranchiseId/${id}`)
         .then((res) => res.json())
         .then((data) => {
           if (data.codigo === 200) {
             setServicios(data.servicios);
-            console.log("Servicios obtenidos:", data.servicios);
+            localStorage.setItem(`servicios_${id}`, JSON.stringify(data.servicios));
+            console.log("Servicios obtenidos desde API:", data.servicios);
           } else {
             console.error("Error al obtener servicios:", data.mensaje);
           }
         })
         .catch((error) => console.error("Error:", error));
     }
-  }, [id, servicios, setServicios]);
+  }, [id, setServicios]);
 
   return (
     <section id='servicios' className="servicios-section">
