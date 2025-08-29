@@ -1,9 +1,14 @@
 import { useState } from "react";
 import { useReserva } from "../context/ReservaContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate  } from "react-router-dom";
 import MercadoPagoButton from "./Payment/MercadoPagoButton";
+import { useStepGuard } from './hooks/useStepGuard';
 
 const ReservaConfirmar = () => {
+
+  const { allowed } = useStepGuard('confirmar');
+  if (!allowed) return <Navigate to="/" replace />;
+
   const {
     servicioSeleccionado,
     colaboradorSeleccionado,

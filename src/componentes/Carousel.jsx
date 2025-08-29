@@ -10,7 +10,17 @@ const CarouselInspire = () => {
 
   const { sucursalSeleccionada } = useReserva();
 
-  const rating = parseFloat(sucursalSeleccionada.rating);
+  let sucursal = sucursalSeleccionada;
+  if (!sucursal) {
+    try {
+      const raw = localStorage.getItem("franchise");
+      if (raw) sucursal = JSON.parse(raw);
+    } catch {}
+  }
+
+  const rating = sucursal?.rating != null ? parseFloat(sucursal.rating) : NaN;
+
+  // const rating = parseFloat(sucursalSeleccionada.rating);
 
   const renderStars = (rating) => {
       const stars = [];

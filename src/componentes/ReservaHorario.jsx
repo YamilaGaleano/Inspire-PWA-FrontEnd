@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useReserva } from "../context/ReservaContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
+import { useStepGuard } from './hooks/useStepGuard';
 
 // Utilidad para generar fechas desde hoy hasta +60 días
 const getNextNDays = (n) => {
+
   const today = new Date();
   return Array.from({ length: n }, (_, i) => {
     const date = new Date(today);
@@ -22,6 +24,8 @@ const formatTimeFromISO = (isoString) => {
 };
 
 const ReservaHorario = () => {
+  const { allowed } = useStepGuard('horario');
+  if (!allowed) return <Navigate to="/" replace />;
   const fechas = getNextNDays(60);
   const [fechaSeleccionada, setFechaSeleccionada] = useState(fechas[0]);
   const { colaboradorSeleccionado, servicioSeleccionado, horarios, setHorarios, horariosSeleccionados, setHorariosSeleccionados } = useReserva();
@@ -80,6 +84,7 @@ const ReservaHorario = () => {
                 className="horario"
                 onClick={() => {
                   setHorariosSeleccionados(bloque);
+                  localStorage.setItem('slotSeleccionado', JSON.stringify(bloque));
                   console.log("bloque:", bloque);
                 }}
               >

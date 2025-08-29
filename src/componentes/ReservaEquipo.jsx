@@ -1,18 +1,21 @@
 import { useEffect, useState } from "react";
 import { useReserva } from "../context/ReservaContext";
+import { useStepGuard } from './hooks/useStepGuard';
+import { Navigate  } from "react-router-dom";
 
 const ReservaEquipo = () => {
+  const { allowed } = useStepGuard('equipo');
+  if (!allowed) return <Navigate to="/" replace />;
+
   const [colaboradores, setColaboradores] = useState([]);
   const [seleccionado, setSeleccionado] = useState(null);
   const apiUrl = import.meta.env.VITE_API_URL;
-  const { setColaboradorSeleccionado } = useReserva();
-
-  const franchiseId = localStorage.getItem("franchiseId");
+  const { setColaboradorSeleccionado, servicioSeleccionado} = useReserva();
 
   useEffect(() => {
-    if (!franchiseId) return;
+    if (!servicioSeleccionado && servicioSeleccionado.id ==null) return;
 
-    fetch(`${apiUrl}/api/Collaborator/GetByFranchiseId/${franchiseId}`)
+    fetch(`${apiUrl}/api/Collaborator/GetByServiceId/${servicioSeleccionado.id}`)
       .then((res) => res.json())
       .then((data) => {
         if (data.codigo === 200) {
@@ -22,11 +25,13 @@ const ReservaEquipo = () => {
         }
       })
       .catch((err) => console.error("Error en fetch:", err));
-  }, [franchiseId]);
+  }, [servicioSeleccionado]);
+
 
   const handleSeleccion = (colab) => {
     setSeleccionado(colab.id);
     setColaboradorSeleccionado(colab);
+    localStorage.setItem('colaboradorSeleccionado', JSON.stringify(colab));
   };
 
   return (
@@ -49,7 +54,7 @@ const ReservaEquipo = () => {
             onClick={() => handleSeleccion(colab)}
           >
             <img
-              src={`/assets/${colab.photo.url}`}
+              src={`${colab.photo.url}`}
               alt={colab.name}
               className="img-colaborador"
             />

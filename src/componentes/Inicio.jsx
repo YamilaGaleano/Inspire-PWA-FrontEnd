@@ -5,23 +5,23 @@ import Card from 'react-bootstrap/Card';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
-import Spinner from 'react-bootstrap/Spinner'; // ✅ Spinner de Bootstrap
+import Spinner from 'react-bootstrap/Spinner'; 
 import { useNavigate, Link } from 'react-router-dom';
 import { FaStar, FaStarHalfAlt, FaRegStar } from 'react-icons/fa';
 
 import logoEjemplo from "../assets/logoejemplo.webp";
-// import ejemploSucursal from "../assets/ejemploSucursal.jpg";
 import { useReserva } from '../context/ReservaContext';
 
 const Inicio = () => {
   const [sucursales, setSucursales] = useState([]);
-  const [isLoading, setIsLoading] = useState(true); // ✅ Estado de carga
+  const [isLoading, setIsLoading] = useState(true); 
   const apiUrl = import.meta.env.VITE_API_URL;
 
   const {
     setServicioSeleccionado,
     setServicios,
     setSucursalSeleccionada,
+    sucursalSeleccionada
   } = useReserva();
 
   const navigate = useNavigate();
@@ -32,10 +32,10 @@ const Inicio = () => {
     setSucursalSeleccionada(null);
   }, []);
 
+
   useEffect(() => {
-    setIsLoading(true); // empieza a cargar
+    setIsLoading(true); 
     fetch(`${apiUrl}/api/Franchise`)
-    //fetch(`https://inspire-api-backend-btgccedrd2d7cvdu.brazilsouth-01.azurewebsites.net/api/Franchise`)
       .then((response) => response.json())
       .then((data) => {
         if (data.codigo === 200 && data.sucursales) {
@@ -45,8 +45,17 @@ const Inicio = () => {
         }
       })
       .catch((error) => console.error("Error en la petición:", error))
-      .finally(() => setIsLoading(false)); // termina de cargar
+      .finally(() => setIsLoading(false)); 
   }, []);
+
+  
+useEffect(() => {
+  const anterior = localStorage.getItem("franchiseId");
+  if (sucursalSeleccionada && anterior && anterior !== String(sucursalSeleccionada.id)) {
+    localStorage.removeItem(`servicios_${anterior}`);
+  }
+}, [sucursalSeleccionada]);
+
 
   const renderStars = (rating) => {
   const stars = [];
@@ -111,8 +120,12 @@ const Inicio = () => {
                       <Button
                         variant="dark"
                         onClick={() => {
-                          setSucursalSeleccionada(sucursal);
-                          navigate(`/HomePage/${sucursal.id}`);
+                            localStorage.setItem("franchiseId", String(sucursal.id));
+                            localStorage.setItem("franchise", JSON.stringify(sucursal));
+                            setSucursalSeleccionada(sucursal);
+                            setServicios([]);
+                            setServicioSeleccionado(null);
+                             navigate(`/HomePage/${sucursal.id}`);
                         }}
                       >
                         Ver Información
