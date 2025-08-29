@@ -47,7 +47,7 @@ const Colaboradores = () => {
                   <div className="image-container">
                     <Card.Img
                       variant="top"
-                      src={`/assets/${colab.photo.url}`}
+                      src={`${colab.photo.url}`}
                       alt={colab.name}
                       className="img-hover"
                     />
