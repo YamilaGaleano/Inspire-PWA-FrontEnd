@@ -1,37 +1,100 @@
-import { useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 
+const AppointmentCancel = () => {
+  const { appointmentId } = useParams();
+  const navigate = useNavigate();
+  const [appointment, setAppointment] = useState(null);
+  const [loadingCancel, setLoadingCancel] = useState(false);
+  const apiUrl = import.meta.env.VITE_API_URL;
 
-
-const handleConfirmCancel = async () => {
-    const { appointmentId } = useParams();
-    try{
+  useEffect(() => {
+    const fetchAppointment = async () => {
+      try {
         const resp = await fetch(
-          `${apiUrl}/api/Appointment/CancelAppointment?appointmentId=${appointmentId}`,
+          `${apiUrl}/api/Appointment/Get?id=${appointmentId}`,
           {
-            method: "POST",
+            method: "GET",
           }
         );
         if (!resp.ok) {
           const txt = await resp.text();
           throw new Error(
-            `Error ${resp.status}: ${txt || "No se pudo actualizar el estado."}`
+            `Error ${resp.status}: ${
+              txt || "No se pudo obtener datos de la reserva."
+            }`
           );
         }
+        const data = await resp.json();
+        console.log("Appointment data:", data);
+        setAppointment(data.appointment);
+      } catch (e) {
+        console.error(e);
+        alert(`No se pudo obtener datos de la reserva: ${e.message}`);
+      }
+    };
+
+    fetchAppointment();
+  }, [appointmentId]);
+
+  const handleConfirmCancel = async () => {
+    try {
+      setLoadingCancel(true);
+      const resp = await fetch(
+        `${apiUrl}/api/Appointment/CancelAppointment?appointmentId=${appointmentId}`,
+        {
+          method: "POST",
+        }
+      );
+      if (!resp.ok) {
+        const txt = await resp.text();
+        throw new Error(
+          `Error ${resp.status}: ${txt || "No se pudo cancelar la reserva."}`
+        );
+      }
+      alert("La cita fue cancelada con éxito.");
+      navigate("/");
     } catch (e) {
       console.error(e);
-      alert(`No se pudo actualizar el estado: ${e.message}`);
+      alert(`No se pudo cancelar la reserva: ${e.message}`);
     } finally {
-        // Redirigir
+      setLoadingCancel(false);
     }
-};
+  };
 
-const AppointmentCancel = () => {
   return (
-    <div>
+    <div className="cancel-container">
       <h1>Cancelar Cita</h1>
+      {appointment ? (
+        <div className="appointment-details">
+          <p>
+            <strong>Fecha:</strong>{" "}
+            {new Date(appointment.appointmentDate).toLocaleString()}
+          </p>
+          <p>
+            <strong>Sucursal:</strong> {appointment.franchiseName}
+          </p>
+        </div>
+      ) : (
+        <p>Cargando datos de la cita...</p>
+      )}
       <p>¿Estás seguro de que deseas cancelar esta cita?</p>
-      <button onClick={handleConfirmCancel}>Confirmar Cancelación</button>
+      <div className="button-group">
+        <button
+          className="cancel-btn"
+          onClick={handleConfirmCancel}
+          disabled={loadingCancel}
+        >
+          {loadingCancel ? "Cancelando..." : "Confirmar Cancelación"}
+        </button>
+        <button
+          className="back-btn"
+          onClick={() => navigate("/")}
+          disabled={loadingCancel}
+        >
+          Volver
+        </button>
+      </div>
     </div>
   );
 };
