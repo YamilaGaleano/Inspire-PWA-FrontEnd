@@ -21,6 +21,7 @@ fetch(`${apiUrl}/api/Login`, {
 .then(r => r.json()).then(data => {
   console.log("data", data);
   if (data.codigo === 200) {
+    console.log("Login exitoso:", data);
     sessionStorage.setItem("token", data.token);
     sessionStorage.setItem("user", data.usuario.id);
     sessionStorage.setItem("rol", data.usuario.rol);

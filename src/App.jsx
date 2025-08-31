@@ -4,7 +4,7 @@ import Login from './componentes/Login';
 import Inicio from './componentes/Inicio';
 import TurnosCalendar from './componentes/TurnosCalendar';
 import ReservaServicios from './componentes/ResevaServicios.jsx';
-import Test2 from './componentes/test2';
+import Agenda from './componentes/Agenda.jsx';
 import ReservaTurno from './componentes/ReservaTurno.jsx';
 import ReservaEquipo from './componentes/ReservaEquipo';
 import ReservaConfirmar from './componentes/ReservaConfirmar.jsx';
@@ -17,6 +17,7 @@ import ReservaHorario from './componentes/ReservaHorario.jsx';
 import ColaboradoresPage from './componentes/AdminColaboradores/ColaboradoresPage.jsx';
 import PerfilUsuario from './componentes/PerfilUsuario.jsx';
 import ReviewForm from './componentes/ReviewForm.jsx';
+import AppointmentCancel from './componentes/AppointmentCancel.jsx';
 import PaymentSuccess from './componentes/Payment/PaymentSuccess.jsx';
 import PaymentFailure from './componentes/Payment/PaymentFailure.jsx';
 import PaymentPending from './componentes/Payment/PaymentPending.jsx';
@@ -31,7 +32,7 @@ function App() {
       {/* Rutas dentro del layout de Admin */}
       <Route path="/Admin" element={<Dashboard />}>
         <Route index element={<Navigate to="inicio" />} />
-        <Route path="inicio" element={<Test2 />} />
+        <Route path="inicio" element={<Agenda />} />
         <Route path="citas" element={<HistorialReservas />} />
         <Route path="servicios" element={<ServiciosPage />} />
         <Route path="productos" element={<ProductosPage />} />
@@ -48,6 +49,7 @@ function App() {
       </Route>
 
       <Route path="/review/:appointmentId" element={<ReviewForm />} />
+      <Route path="/appointment/cancel/:appointmentId" element={<AppointmentCancel />} />
       <Route path="/payment-success" element={<PaymentSuccess />} />
       <Route path="/payment-failure" element={<PaymentFailure />} />
       <Route path="/payment-pending" element={<PaymentPending />} />
