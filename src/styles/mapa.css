@@ -1,0 +1,94 @@
+/* Sección full-bleed + inner centrado (coherente con Portfolio/Servicios) */
+.mapa-section {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  background: #f7f7f7;
+  padding: 48px 0;
+}
+.mapa-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Layout */
+.mapa-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.mapa-left {
+  min-height: 380px;
+}
+.mapa-leaflet {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
+}
+
+/* Panel derecho */
+.mapa-right {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mapa-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.mapa-address {
+  margin: 0;
+  color: #666;
+  font-size: .95rem;
+}
+
+.mapa-block h4 {
+  margin: 4px 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #222;
+}
+.mapa-block p {
+  margin: 0;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* CTA a Google Maps */
+.mapa-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  align-self: flex-start;
+  background: #6c63ff;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: filter .2s ease, transform .2s ease;
+}
+.mapa-cta:hover { filter: brightness(0.95); transform: translateY(-1px); }
+.mapa-cta:focus-visible { outline: 3px solid #bfc5ff; outline-offset: 2px; }
+.mapa-cta-chev { font-size: 16px; line-height: 1; }
+
+/* Responsive */
+@media (max-width: 992px) {
+  .mapa-container { grid-template-columns: 1fr; }
+  .mapa-left, .mapa-leaflet { min-height: 320px; }
+}
