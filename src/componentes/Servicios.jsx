@@ -20,6 +20,7 @@ useEffect(() => {
     
     if (serviciosGuardados) {
       setServicios(JSON.parse(serviciosGuardados));
+      setLoading(false);
     } else {
     fetch(`${apiUrl}/api/Service/GetByFranchiseId/${id}`)
       .then((res) => res.json())
@@ -34,7 +35,7 @@ useEffect(() => {
       })
       .catch(() => setError("Ocurrió un error al cargar los servicios."))
       .finally(() => setLoading(false));
-  }, [id, setServicios]);
+  }}, [id, setServicios]);
 
   const totalServicios = servicios?.length || 0;
 
