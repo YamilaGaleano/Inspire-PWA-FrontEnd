@@ -4,16 +4,16 @@ import { toast } from "react-toastify";
 
 const ModalCrearColaborador = ({ show, handleClose, onColaboradorCreado }) => {
   const [formData, setFormData] = useState({
-      name: "",
-      email: "",
-      password: "",
-      phone: "",
-      shiftStart: "",
-      shiftEnd: "",
-      franchiseId: null,
-      role: "",
-      photoOnlyFront: null,
-      newphoto64: "",
+    name: "",
+    email: "",
+    password: "",
+    phone: "",
+    shiftStart: "",
+    shiftEnd: "",
+    franchiseId: null,
+    role: "",
+    photoOnlyFront: null,
+    newphoto64: "",
   });
 
   const [franchises, setFranchises] = useState([]);
@@ -91,10 +91,10 @@ const ModalCrearColaborador = ({ show, handleClose, onColaboradorCreado }) => {
     setFormData({ ...formData, [name]: value });
   };
 
+  const [loading, setLoading] = useState(false);
   const handleSubmit = async (e) => {
-
-    
     e.preventDefault();
+    setLoading(true);
     const usuarioNuevo = {
       ...formData,
       photoOnlyFront: null,
@@ -122,6 +122,8 @@ const ModalCrearColaborador = ({ show, handleClose, onColaboradorCreado }) => {
       }
     } catch (error) {
       toast.error("Ocurrio un error al crear el usuario");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -206,28 +208,6 @@ const ModalCrearColaborador = ({ show, handleClose, onColaboradorCreado }) => {
           </Form.Group>
 
           <Form.Group className="mb-3">
-            <Form.Label>Inicio de turno</Form.Label>
-            <Form.Control
-              type="time"
-              name="shiftStart"
-              value={formData.shiftStart}
-              onChange={handleChange}
-              required
-            />
-          </Form.Group>
-
-          <Form.Group className="mb-3">
-            <Form.Label>Fin de turno</Form.Label>
-            <Form.Control
-              type="time"
-              name="shiftEnd"
-              value={formData.shiftEnd}
-              onChange={handleChange}
-              required
-            />
-          </Form.Group>
-
-          <Form.Group className="mb-3">
             <Form.Label>Foto de perfil</Form.Label>
             <Form.Control
               type="file"
@@ -242,8 +222,21 @@ const ModalCrearColaborador = ({ show, handleClose, onColaboradorCreado }) => {
             <Button variant="secondary" onClick={handleClose} className="me-2">
               Cancelar
             </Button>
-            <Button variant="success" type="submit">
-              Crear colaborador
+            <Button variant="success" type="submit" disabled={loading}>
+              {loading ? (
+                <>
+                  <Spinner
+                    as="span"
+                    animation="border"
+                    size="sm"
+                    role="status"
+                    aria-hidden="true"
+                  />{" "}
+                  Creando...
+                </>
+              ) : (
+                "Crear colaborador"
+              )}
             </Button>
           </div>
         </Form>

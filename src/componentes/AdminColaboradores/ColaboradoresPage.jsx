@@ -16,6 +16,7 @@ const ColaboradoresPage = () => {
   const [colaboradorParaFoto, setColaboradorParaFoto] = useState(null);
   const [previewNuevaFoto, setPreviewNuevaFoto] = useState(null);
   const [fotoBase64, setFotoBase64] = useState(null);
+  
 
   const apiUrl = import.meta.env.VITE_API_URL;
 

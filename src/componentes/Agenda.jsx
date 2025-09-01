@@ -19,6 +19,7 @@ const Agenda = () => {
   const [disableEnd, setDisableEnd] = useState("");
 
   const apiUrl = import.meta.env.VITE_API_URL;
+  const role = sessionStorage.getItem("rol");
 
   useEffect(() => {
     obtenerReservas();
@@ -27,9 +28,17 @@ const Agenda = () => {
   const obtenerReservas = async () => {
     try {
       const colaboradorId = sessionStorage.getItem("user");
-      const url = `${apiUrl}/api/Appointment/GetAppointmentsFiltered?collaboratorId=${colaboradorId}`;
+      // if (role === "Admin") {
+      //   const url = `${apiUrl}/api/Appointment/GetAppointmentsFiltered`;
+      //   const response = await fetch(url);
+      // } else {
+      //   const url = `${apiUrl}/api/Appointment/GetAppointmentsFiltered?collaboratorId=${colaboradorId}`;
+      //   const response = await fetch(url);
+      // }
 
+      const url = `${apiUrl}/api/Appointment/GetAppointmentsFiltered?collaboratorId=${colaboradorId}`;
       const response = await fetch(url);
+
       if (!response.ok) {
         console.warn(
           "No se pudieron obtener reservas. Status:",

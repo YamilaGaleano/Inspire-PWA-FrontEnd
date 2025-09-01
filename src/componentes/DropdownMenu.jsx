@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 const DropdownMenu = () => {
   const navigate = useNavigate();
+  const photo = sessionStorage.getItem("profilePic") || "https://i.pravatar.cc/40";
 
   const handleProfileClick = () => {
     navigate('/Admin/perfil');
@@ -11,6 +12,8 @@ const DropdownMenu = () => {
   const handleLogout = () => {
     sessionStorage.removeItem('token');
     sessionStorage.removeItem('user');
+    sessionStorage.removeItem('rol');
+    sessionStorage.removeItem('profilePic');
     navigate('/');
   };
 
@@ -18,7 +21,7 @@ const DropdownMenu = () => {
     <Dropdown align="end">
       <Dropdown.Toggle variant="link" id="dropdown-user" className="p-0 border-0">
         <Image
-            src="https://i.pravatar.cc/40"
+            src={photo}
             roundedCircle
             width={40}
             height={40}
