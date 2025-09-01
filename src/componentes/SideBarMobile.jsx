@@ -1,5 +1,5 @@
-import { Offcanvas } from 'react-bootstrap';
-import Sidebar from './SideBar';
+import { Offcanvas, Image } from "react-bootstrap";
+import Sidebar from "./SideBar";
 
 const SideBarMobile = ({ show, handleClose }) => {
   return (
@@ -11,7 +11,15 @@ const SideBarMobile = ({ show, handleClose }) => {
       className="bg-dark text-white"
     >
       <Offcanvas.Header closeButton>
-        <Offcanvas.Title>Menú</Offcanvas.Title>
+        <Offcanvas.Title>
+          <Image
+            src="/assets/logo-nbse-transparent-fixed.png"
+            alt="Inspire Barbería"
+            height={30}
+            className="me-2"
+          />
+          Menú
+        </Offcanvas.Title>
       </Offcanvas.Header>
       <Offcanvas.Body>
         <Sidebar onSelect={handleClose} />

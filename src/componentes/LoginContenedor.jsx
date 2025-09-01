@@ -19,12 +19,12 @@ fetch(`${apiUrl}/api/Login`, {
   body: JSON.stringify(data)
 })
 .then(r => r.json()).then(data => {
-  console.log("data", data);
   if (data.codigo === 200) {
-    console.log("Login exitoso:", data);
     sessionStorage.setItem("token", data.token);
     sessionStorage.setItem("user", data.usuario.id);
+
     sessionStorage.setItem("rol", data.usuario.role);
+    sessionStorage.setItem("profilePic", data.usuario.photoUrl);
     navigate("/Admin");
 
   } else {

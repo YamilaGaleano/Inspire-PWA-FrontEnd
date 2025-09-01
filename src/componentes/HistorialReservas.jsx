@@ -235,14 +235,14 @@ const HistorialReservas = () => {
         </div>
       )}
 
-      <ModalCrearReserva
+      {/* <ModalCrearReserva
         show={showModalCrear}
         handleClose={() => {
           setShowModalCrear(false);
           setCurrentPage(1);
           obtenerReservas();
         }}
-      />
+      /> */}
     </div>
   );
 };

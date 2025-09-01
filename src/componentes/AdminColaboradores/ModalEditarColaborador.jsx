@@ -31,8 +31,10 @@ const ModalEditarColaborador = ({
     setFormData({ ...formData, [name]: value });
   };
 
+  const [loading, setLoading] = useState(false);
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
 
     try {
       const res = await fetch(`${apiUrl}/api/User/Update`, {
@@ -56,6 +58,8 @@ const ModalEditarColaborador = ({
     } catch (error) {
       console.error("Error al actualizar usuario:", error);
       toast.error("Ocurrió un error al actualizar el usuario");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -108,23 +112,25 @@ const ModalEditarColaborador = ({
             />
           </Form.Group>
 
-          {/* <Form.Group className="mb-3">
-            <Form.Label>Foto de perfil</Form.Label>
-            <Form.Control
-              type="file"
-              name="newphoto"
-              accept="image/*"
-              onChange={handlePhotoChange}
-              required
-            />
-          </Form.Group> */}
-
           <div className="d-flex justify-content-end">
             <Button variant="secondary" onClick={handleClose} className="me-2">
               Cancelar
             </Button>
-            <Button variant="primary" type="submit">
-              Guardar cambios
+            <Button variant="primary" type="submit" disabled={loading}>
+              {loading ? (
+                <>
+                  <Spinner
+                    as="span"
+                    animation="border"
+                    size="sm"
+                    role="status"
+                    aria-hidden="true"
+                  />{" "}
+                  Guardando...
+                </>
+              ) : (
+                "Guardar cambios"
+              )}
             </Button>
           </div>
         </Form>
