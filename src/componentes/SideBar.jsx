@@ -1,5 +1,4 @@
-// src/componentes/SideBar.jsx
-import { FaHome, FaCalendarAlt, FaCut, FaUser, FaBoxOpen } from 'react-icons/fa';
+import { FaHome, FaCalendarAlt, FaCut, FaUser, FaBuilding, FaBoxOpen } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
 
 const ALL_ITEMS = [
@@ -8,6 +7,7 @@ const ALL_ITEMS = [
   { to: '/Admin/servicios', icon: <FaCut />,        label: 'Servicios',  roles: ['admin'] },
   { to: '/Admin/productos', icon: <FaBoxOpen />,    label: 'Productos',  roles: ['admin','collaborator'] },
   { to: '/Admin/empleados', icon: <FaUser />,       label: 'Empleados',  roles: ['admin'] },
+  { to: '/admin/sucursales', icon: <FaBuilding />, label: 'Sucursales',  roles: ['admin'] },
 ];
 
 const SideBar = ({ onSelect }) => {
