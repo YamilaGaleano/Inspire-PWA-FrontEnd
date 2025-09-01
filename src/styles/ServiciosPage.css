@@ -76,7 +76,7 @@
   font-size: 0.95rem;
 }
 
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
   .servicios-table th,
   .servicios-table td {
     font-size: 0.8rem;
@@ -90,4 +90,4 @@
   .form-group {
     flex: 1 1 100%;
   }
-}
+} */
