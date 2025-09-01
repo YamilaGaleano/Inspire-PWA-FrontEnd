@@ -32,9 +32,9 @@ const SucursalCard = ({ sucursal, onEditarInfo, onEditarHorario, onDetalle, onEl
             <FaPhone className="me-2 text-muted" />
             {sucursal.phone}
           </p>
-          <span className={`badge ${visible ? "bg-success" : "bg-secondary"}`}>
+          {/* <span className={`badge ${visible ? "bg-success" : "bg-secondary"}`}>
             {visible ? "Visible" : "Oculta"}
-          </span>
+          </span> */}
         </div>
 
         <div className="d-flex flex-wrap gap-2 mt-3">
@@ -50,13 +50,13 @@ const SucursalCard = ({ sucursal, onEditarInfo, onEditarHorario, onDetalle, onEl
           <button onClick={() => onEliminar(sucursal.id)} className="btn btn-sm btn-outline-danger">
             <FaTrash className="me-1" /> Eliminar
           </button>
-          <button
+          {/* <button
             onClick={() => onToggleVisibilidad(sucursal.id, visible)}
             className={`btn btn-sm ${visible ? "btn-outline-secondary" : "btn-outline-success"}`}
           >
             {visible ? <FaEyeSlash className="me-1" /> : <FaEye className="me-1" />}
             {visible ? "Ocultar" : "Mostrar"}
-          </button>
+          </button> */}
         </div>
       </div>
     </div>
