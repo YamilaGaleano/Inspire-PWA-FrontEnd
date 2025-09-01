@@ -1,7 +1,7 @@
 // src/components/Footer.jsx
 import { useEffect, useState, useMemo } from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 function normalizeFranchise(raw) {
   return {
@@ -12,7 +12,6 @@ function normalizeFranchise(raw) {
     isDeleted: raw.isDeleted ?? raw.IsDeleted ?? false,
   };
 }
-
 function pickPrimary(franchises) {
   if (!franchises?.length) return null;
   const pri = franchises.find(f => /principal/i.test(f.name));
@@ -25,9 +24,32 @@ const Footer = () => {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState("");
 
+  // --- navegación por anclas (igual que en Menu) ---
+  const navigate = useNavigate();
+  const location = useLocation();
+  const goTo = (id) => (e) => {
+    e.preventDefault();
+    const hash = `#${id}`;
+
+    const scrollToId = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", `${location.pathname}${hash}`);
+      }
+    };
+
+    if (location.pathname.startsWith("/HomePage")) {
+      scrollToId();
+      return;
+    }
+    const currentFranchiseId = localStorage.getItem("franchiseId") || 1;
+    navigate(`/HomePage/${currentFranchiseId}${hash}`);
+  };
+  // ---------------------------------------------------
+
   useEffect(() => {
     const ctrl = new AbortController();
-
     async function load() {
       try {
         setLoading(true);
@@ -49,19 +71,12 @@ const Footer = () => {
         setLoading(false);
       }
     }
-
-    if (apiUrl) load();
-    else {
-      setLoading(false);
-      setErrorMsg("Falta configurar VITE_API_URL.");
-    }
-
+    if (apiUrl) load(); else { setLoading(false); setErrorMsg("Falta configurar VITE_API_URL."); }
     return () => ctrl.abort();
   }, [apiUrl]);
 
   const primary = useMemo(() => pickPrimary(franchises), [franchises]);
 
-  // Fallbacks
   const phoneFallback = "+598 1234 5678";
   const emailFallback = "contacto@inspirebarberia.com";
   const cityFallback = "Montevideo, Uruguay";
@@ -73,7 +88,6 @@ const Footer = () => {
     <footer className="footer">
       <Container>
         <Row className="gy-4">
-          {/* Brand */}
           <Col md={3} className="footer-section">
             <img
               src="/assets/logo-nbse-transparent-fixed.png"
@@ -86,13 +100,12 @@ const Footer = () => {
           {/* Menú */}
           <Col md={3} className="footer-section border-start border-light ps-4">
             <h4>Menú</h4>
-<ul>
-  <li><a href="#servicios" className="text-white text-decoration-none">Servicios</a></li>
-  <li><a href="#colaboradores" className="text-white text-decoration-none">Colaboradores</a></li>
-  <li><a href="#portfolio" className="text-white text-decoration-none">Portfolio</a></li>
-  <li><a href="#ubicacion" className="text-white text-decoration-none">Ubicación</a></li>
-</ul>
-
+            <ul>
+              <li><a href="#servicios" className="text-white text-decoration-none" onClick={goTo("servicios")}>Servicios</a></li>
+              <li><a href="#colaboradores" className="text-white text-decoration-none" onClick={goTo("colaboradores")}>Colaboradores</a></li>
+              <li><a href="#portfolio" className="text-white text-decoration-none" onClick={goTo("portfolio")}>Portfolio</a></li>
+              <li><a href="#ubicacion" className="text-white text-decoration-none" onClick={goTo("ubicacion")}>Ubicación</a></li>
+            </ul>
           </Col>
 
           {/* Contacto */}
