@@ -24,7 +24,7 @@ fetch(`${apiUrl}/api/Login`, {
     console.log("Login exitoso:", data);
     sessionStorage.setItem("token", data.token);
     sessionStorage.setItem("user", data.usuario.id);
-    sessionStorage.setItem("rol", data.usuario.rol);
+    sessionStorage.setItem("rol", data.usuario.role);
     navigate("/Admin");
 
   } else {

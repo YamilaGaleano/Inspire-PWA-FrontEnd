@@ -1,6 +1,104 @@
+/* Imagen del carrusel */
 .carousel-img {
   width: 100%;
   height: 600px; /* Ajustá esta altura como prefieras */
   object-fit: cover;
   object-position: center;
+  filter: brightness(0.9);
+  transition: transform 4s ease;
+}
+
+.carousel-item.active .carousel-img {
+  transform: scale(1.05); /* pequeño zoom al slide activo */
+}
+
+/* Overlay central */
+.carousel-caption-box {
+  background: rgba(0, 0, 0, 0.55);
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  max-width: 720px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+}
+
+/* Título */
+.carousel-caption-box h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Subtítulo */
+.carousel-caption-box p {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  color: #eaeaea;
+}
+
+/* Estrellas */
+.rating-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.rating-box span {
+  font-size: 0.95rem;
+  color: #f8f9fa;
+}
+
+/* Horarios */
+.schedule-box {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 8px 14px;
+  margin: 0.5rem 0;
+  text-align: left;
+  font-size: 0.9rem;
+  color: #f5f5f5;
+}
+
+.schedule-box summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #ddd;
+}
+
+.schedule-box ul {
+  margin-top: 4px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.schedule-box li {
+  margin: 2px 0;
+}
+
+/* Botón Reserva */
+.btnReserva {
+  background-color: #6c63ff;
+  color: #fff;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: none;
+  margin-top: 12px;
+  transition: all 0.25s ease;
+  pointer-events: auto; /* permite click aunque el overlay tenga pointer-events none */
+}
+
+.btnReserva:hover {
+  background-color: #5a52e5;
+  transform: translateY(-2px);
+}
+
+.btnReserva:focus-visible {
+  outline: 3px solid #bfc5ff;
+  outline-offset: 2px;
 }

@@ -22,32 +22,84 @@ import PaymentSuccess from './componentes/Payment/PaymentSuccess.jsx';
 import PaymentFailure from './componentes/Payment/PaymentFailure.jsx';
 import PaymentPending from './componentes/Payment/PaymentPending.jsx';
 
+// 👇 importa el guard de rol
+import RequireRole from './componentes/auth/RequireRole';
+
 function App() {
   return (
     <Routes>
+      {/* Página pública */}
       <Route path="/" element={<Inicio />} />
       <Route path="/HomePage/:id" element={<HomePage />} />
       <Route path="/Login" element={<Login />} />
 
-      {/* Rutas dentro del layout de Admin */}
+      {/* Panel Admin/Colaborador */}
       <Route path="/Admin" element={<Dashboard />}>
         <Route index element={<Navigate to="inicio" />} />
-        <Route path="inicio" element={<Agenda />} />
-        <Route path="citas" element={<HistorialReservas />} />
-        <Route path="servicios" element={<ServiciosPage />} />
-        <Route path="productos" element={<ProductosPage />} />
-        <Route path="empleados" element={<ColaboradoresPage />} />
-        <Route path="perfil" element={<PerfilUsuario />} />
+
+        {/* ambos roles */}
+        <Route
+          path="inicio"
+          element={
+            <RequireRole allow={['admin', 'collaborator']}>
+              <Agenda />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="productos"
+          element={
+            <RequireRole allow={['admin', 'collaborator']}>
+              <ProductosPage />
+            </RequireRole>
+          }
+        />
+
+        {/* solo admin */}
+        <Route
+          path="citas"
+          element={
+            <RequireRole allow={['admin']}>
+              <HistorialReservas />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="servicios"
+          element={
+            <RequireRole allow={['admin']}>
+              <ServiciosPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="empleados"
+          element={
+            <RequireRole allow={['admin']}>
+              <ColaboradoresPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="perfil"
+          element={
+            <RequireRole allow={['admin']}>
+              <PerfilUsuario />
+            </RequireRole>
+          }
+        />
       </Route>
-      {/* Rutas dentro del layout de Reserva */}
+
+      {/* Rutas de reservas (clientes) */}
       <Route path="/reserva" element={<ReservaTurno />}>
         <Route index element={<Navigate to="servicios" />} />
         <Route path="servicios" element={<ReservaServicios />} />
-        <Route path="equipo" element={<ReservaEquipo  />} />
+        <Route path="equipo" element={<ReservaEquipo />} />
         <Route path="horario" element={<ReservaHorario />} />
         <Route path="confirmar" element={<ReservaConfirmar />} />
       </Route>
 
+      {/* Otras rutas */}
       <Route path="/review/:appointmentId" element={<ReviewForm />} />
       <Route path="/appointment/cancel/:appointmentId" element={<AppointmentCancel />} />
       <Route path="/payment-success" element={<PaymentSuccess />} />

@@ -1,120 +1,187 @@
 // src/components/Mapa.jsx
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
-import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
 import "./../styles/mapa.css";
-import { getSelectedFranchise } from "../data/franchises";
 
-// Fix de íconos para Vite (marcador, sombra) — necesario para que cargue la sombra por defecto
-import iconRetinaUrl from "leaflet/dist/images/marker-icon-2x.png";
-import iconUrl from "leaflet/dist/images/marker-icon.png";
-import shadowUrl from "leaflet/dist/images/marker-shadow.png";
-L.Icon.Default.mergeOptions({ iconRetinaUrl, iconUrl, shadowUrl });
+/** Lee franquicia desde LS (no busca coordenadas, solo address) */
+function readFranchiseFromLS(idFromParams) {
+  const baseKeys = ["franchise", "selectedFranchise", "franchise_selected", "Franchise", "currentFranchise"];
+  const idKeys = idFromParams ? baseKeys.flatMap(k => [`${k}_${idFromParams}`, `${k}${idFromParams}`]) : [];
+  const keys = [...baseKeys, ...idKeys];
 
-// Actualiza la vista cuando cambia la franquicia
-function FitToFranchise({ center, zoom = 15 }) {
-  const map = useMap();
-  useMemo(() => {
-    if (center) map.setView(center, zoom, { animate: true });
-  }, [center, zoom, map]);
+  for (const k of keys) {
+    try {
+      const raw = localStorage.getItem(k);
+      if (!raw) continue;
+      const obj = JSON.parse(raw);
+      if (obj?.address) return obj;
+      if (obj?.franchise?.address) return obj.franchise;
+      if (obj?.data?.franchise?.address) return obj.data.franchise;
+    } catch {}
+  }
   return null;
 }
 
-// Pin rojo "clásico" en SVG (sin assets externos)
-const redPinIcon = L.divIcon({
-  className: "leaflet-div-icon", // clase base de Leaflet para no heredar bordes raros
-  html: `
-    <svg width="26" height="38" viewBox="0 0 26 38" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
-          <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="rgba(0,0,0,0.35)"/>
-        </filter>
-      </defs>
-      <path filter="url(#shadow)" d="M13 0C6.1 0 0.5 5.56 0.5 12.43c0 7.7 8.6 17.54 11.5 21.06a2 2 0 0 0 3 0c2.9-3.52 11.5-13.36 11.5-21.06C26.5 5.56 20 0 13 0z" fill="#E53935"/>
-      <circle cx="13" cy="12.5" r="4.5" fill="#fff"/>
-    </svg>
-  `,
-  iconSize: [26, 38],
-  iconAnchor: [13, 38],   // punta del pin
-  popupAnchor: [0, -34],  // popup arriba del pin
-});
+/** Construye embed OSM centrado con marker */
+function buildOSMEmbed(lat, lon) {
+  const d = 0.01;
+  const bbox = [
+    (lon - d).toFixed(6),
+    (lat - d).toFixed(6),
+    (lon + d).toFixed(6),
+    (lat + d).toFixed(6),
+  ].join(",");
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lon}`;
+}
 
-const Mapa = () => {
+export default function Mapa() {
   const { id } = useParams();
-  const selected = getSelectedFranchise(id);
+  const googleApiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
-  const center = [selected.lat, selected.lng];
-  const mapsUrl = `https://www.google.com/maps?q=${selected.lat},${selected.lng}`;
+  const franchise = useMemo(() => readFranchiseFromLS(id), [id]);
+  const name = franchise?.name || "Inspire Barbería";
+  const phone = franchise?.phone || "";
+  const photoUrl = franchise?.photo?.url;
+  const rawAddress = (franchise?.address || "").trim();
 
-  // abrir popup automáticamente
-  const markerRef = useRef(null);
+  // Estado de geocodificación SOLO para OSM (sin API key)
+  const [coords, setCoords] = useState(null); // {lat, lon}
+  const [loadingGeo, setLoadingGeo] = useState(false);
+  const [geoError, setGeoError] = useState("");
+
+  // Geocodifica la dirección textual con Nominatim si NO hay API key
   useEffect(() => {
-    if (markerRef.current) {
+    setCoords(null);
+    setGeoError("");
+
+    // 1) Si no hay dirección, nada que hacer
+    if (!rawAddress) return;
+
+    // 2) Con Google no geocodificamos: el embed lo hace solo
+    if (googleApiKey) return;
+
+    const cacheKey = `geo_${rawAddress}`;
+    try {
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        const c = JSON.parse(cached);
+        if (c?.lat && c?.lon) {
+          setCoords(c);
+          return;
+        }
+      }
+    } catch {}
+
+    let cancelled = false;
+    (async () => {
+      setLoadingGeo(true);
       try {
-        markerRef.current.openPopup();
-      } catch {}
+        const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(rawAddress)}`;
+        const resp = await fetch(url, { headers: { "Accept-Language": "es,en;q=0.9" } });
+        const data = await resp.json();
+        const hit = data?.[0];
+        if (hit?.lat && hit?.lon) {
+          const c = { lat: parseFloat(hit.lat), lon: parseFloat(hit.lon) };
+          localStorage.setItem(cacheKey, JSON.stringify(c));
+          if (!cancelled) setCoords(c);
+        } else {
+          if (!cancelled) setGeoError("No se encontró la dirección en OpenStreetMap.");
+        }
+      } catch {
+        if (!cancelled) setGeoError("Error consultando OpenStreetMap.");
+      } finally {
+        if (!cancelled) setLoadingGeo(false);
+      }
+    })();
+
+    return () => { cancelled = true; };
+  }, [rawAddress, googleApiKey]);
+
+  // URL del iframe (Google o OSM)
+  const embedSrc = useMemo(() => {
+    if (googleApiKey && rawAddress) {
+      // Google geocodifica y marca directo usando la dirección textual del LS
+      return `https://www.google.com/maps/embed/v1/place?key=${googleApiKey}&q=${encodeURIComponent(rawAddress)}`;
     }
-  }, [center[0], center[1]]);
+    if (coords) return buildOSMEmbed(coords.lat, coords.lon);
+    return null;
+  }, [googleApiKey, rawAddress, coords]);
+
+  // Link de "Ver ruta"
+  const mapsUrl =
+    googleApiKey && rawAddress
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rawAddress)}`
+      : coords
+      ? `https://www.openstreetmap.org/?mlat=${coords.lat}&mlon=${coords.lon}#map=16/${coords.lat}/${coords.lon}`
+      : "#";
 
   return (
     <section id="ubicacion" className="mapa-section" aria-label="Ubicación de la barbería">
       <div className="mapa-inner">
         <div className="mapa-container">
-          <div className="mapa-left" aria-label="Mapa interactivo">
-            <MapContainer
-              center={center}
-              zoom={15}
-              scrollWheelZoom={true}
-              className="mapa-leaflet"
-            >
-              <TileLayer
-                attribution='&copy; OpenStreetMap contributors'
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          <div className="mapa-left" aria-label="Mapa">
+            {embedSrc ? (
+              <iframe
+                className="mapa-embed"
+                src={embedSrc}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                title={`Mapa de ${name}`}
               />
-
-              {/* 📍 Pin rojo clásico + popup auto-abierto */}
-              <Marker position={center} ref={markerRef} icon={redPinIcon} riseOnHover={true}>
-                <Popup autoPan={true}>
-                  <strong>{selected.name}</strong>
-                  <br />
-                  {selected.address}
-                </Popup>
-              </Marker>
-
-              <FitToFranchise center={center} />
-            </MapContainer>
+            ) : (
+              <div className="mapa-embed" style={{ display: "grid", placeItems: "center", padding: 16 }}>
+                {!rawAddress
+                  ? "Dirección no disponible."
+                  : googleApiKey
+                  ? "Cargando mapa…"
+                  : loadingGeo
+                  ? "Buscando ubicación…"
+                  : geoError || "No se pudo mostrar el mapa."}
+              </div>
+            )}
           </div>
 
           <aside className="mapa-right">
-            <h3 className="mapa-title">{selected.name}</h3>
-            <p className="mapa-address">{selected.address}</p>
+            <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+              {photoUrl && (
+                <img
+                  src={photoUrl}
+                  alt={name}
+                  width={56}
+                  height={56}
+                  style={{ borderRadius: 12, objectFit: "cover" }}
+                />
+              )}
+              <div>
+                <h3 className="mapa-title">{name}</h3>
+                {rawAddress && <p className="mapa-address">{rawAddress}</p>}
+                {phone && <p className="mapa-phone">Tel: {phone}</p>}
+              </div>
+            </div>
 
             <div className="mapa-block">
               <h4>Misión</h4>
-              <p>{selected.mission}</p>
+              <p>Brindar una experiencia moderna y cercana, con técnicas actuales y atención personalizada.</p>
             </div>
 
             <div className="mapa-block">
               <h4>Sobre la barbería</h4>
-              <p>{selected.description}</p>
+              <p>Cortes de precisión, perfilado de barba y asesoría de estilo. Tu look, en buenas manos.</p>
             </div>
 
-            <a
-              className="mapa-cta"
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Abrir ubicación en Google Maps"
-            >
-              Ver ruta en Google Maps <span className="mapa-cta-chev" aria-hidden>↗</span>
+            <a className="mapa-cta" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+              Ver ruta en {googleApiKey ? "Google Maps" : "OpenStreetMap"} <span className="mapa-cta-chev" aria-hidden>↗</span>
             </a>
+
+            {!googleApiKey && (
+              <small className="mapa-note">
+                * Mostrando mapa con OpenStreetMap (sin API key). Para usar Google Maps Embed, definí <code>VITE_GOOGLE_MAPS_API_KEY</code>.
+              </small>
+            )}
           </aside>
         </div>
       </div>
     </section>
   );
-};
-
-export default Mapa;
+}
