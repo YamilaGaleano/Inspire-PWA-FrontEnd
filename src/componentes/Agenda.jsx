@@ -3,6 +3,8 @@ import { Calendar, momentLocalizer } from "react-big-calendar";
 import moment from "moment";
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import { Modal, Button, Form } from "react-bootstrap";
+import ModalCrearReserva from "./ModalCrearReserva";
+import { FaPlus } from 'react-icons/fa';
 
 const localizer = momentLocalizer(moment);
 
@@ -17,6 +19,7 @@ const Agenda = () => {
   const [showDisableModal, setShowDisableModal] = useState(false);
   const [disableStart, setDisableStart] = useState("");
   const [disableEnd, setDisableEnd] = useState("");
+  const [showModalCrear, setShowModalCrear] = useState(false);
 
   const apiUrl = import.meta.env.VITE_API_URL;
   const role = sessionStorage.getItem("rol");
@@ -146,7 +149,7 @@ const Agenda = () => {
     }
   };
 
-  // Ventana visible del día (ajusta a tu horario real)
+  // Ventana visible del día
   const minHour = new Date(1970, 0, 1, 8, 0, 0);
   const maxHour = new Date(1970, 0, 1, 22, 0, 0);
 
@@ -185,12 +188,12 @@ const Agenda = () => {
   return (
     <div style={{ height: "85vh", padding: "1rem" }}>
       <h2 className="mb-3">Agenda</h2>
-      <button
-        className="btn btn-danger mb-3"
-        onClick={() => setShowDisableModal(true)}
-      >
+      <Button variant="danger" onClick={() => setShowDisableModal(true)}>
         Deshabilitar turno
-      </button>
+      </Button>
+      <Button variant="success" onClick={() => setShowModalCrear(true)}>
+        <FaPlus className="me-2" /> Crear Reserva
+      </Button>
 
       <Calendar
         localizer={localizer}
@@ -320,6 +323,14 @@ const Agenda = () => {
           </Button>
         </Modal.Footer>
       </Modal>
+      {/* Modal para crear reserva */}
+      <ModalCrearReserva
+        show={showModalCrear}
+        handleClose={() => {
+          setShowModalCrear(false);
+          obtenerReservas();
+        }}
+      />
     </div>
   );
 };

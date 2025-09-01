@@ -207,13 +207,13 @@ const obtenerReservas = async () => {
 </Table>
 
 
-      <ModalCrearReserva
+      {/* <ModalCrearReserva
         show={showModalCrear}
         handleClose={() => {
           setShowModalCrear(false);
           obtenerReservas();
         }}
-      />
+      /> */}
     </div>
   );
 };
