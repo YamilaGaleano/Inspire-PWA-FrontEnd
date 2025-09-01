@@ -21,8 +21,9 @@ import AppointmentCancel from './componentes/AppointmentCancel.jsx';
 import PaymentSuccess from './componentes/Payment/PaymentSuccess.jsx';
 import PaymentFailure from './componentes/Payment/PaymentFailure.jsx';
 import PaymentPending from './componentes/Payment/PaymentPending.jsx';
+import SucursalAdmin from "./componentes/SucursalesAdmin.jsx";
 
-// 👇 importa el guard de rol
+//  importa el guard de rol
 import RequireRole from './componentes/auth/RequireRole';
 
 function App() {
@@ -77,6 +78,14 @@ function App() {
           element={
             <RequireRole allow={['admin']}>
               <ColaboradoresPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="sucursales"
+          element={
+            <RequireRole allow={['admin']}>
+              <SucursalAdmin />
             </RequireRole>
           }
         />
