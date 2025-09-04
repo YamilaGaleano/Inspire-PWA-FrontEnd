@@ -106,13 +106,36 @@ const handleEditarHorario = (id) => {
     console.log("Detalle", id);
   };
 
-  const handleEliminar = (id) => {
-    console.log("Eliminar", id);
-  };
+const handleEliminar = async (id) => {
+  if (!window.confirm("¿Estás segura de que querés eliminar esta sucursal?")) return;
 
-  const handleToggleVisibilidad = (id, visible) => {
-    console.log("Visibilidad", id, !visible);
-  };
+  try {
+    const response = await fetch(`${apiUrl}/api/Franchise/Delete/${id}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${sessionStorage.getItem("token")}`, // si tu API requiere autenticación
+      },
+    });
+
+    const data = await response.json();
+
+    if (response.ok && data.codigo === 200) {
+      toast.success("Sucursal eliminada correctamente");
+      fetchSucursales(); // actualizar listado
+    } else {
+      console.error("Respuesta del servidor:", data);
+      toast.error(data.mensaje || "No se pudo eliminar la sucursal");
+    }
+  } catch (error) {
+    console.error("Error:", error);
+    toast.error("Error al eliminar la sucursal");
+  }
+};
+
+
+  // const handleToggleVisibilidad = (id, visible) => {
+  //   console.log("Visibilidad", id, !visible);
+  // };
 
   return (
     <div className="container py-4">
@@ -139,7 +162,7 @@ const handleEditarHorario = (id) => {
                 onEditarHorario={handleEditarHorario}
                 onDetalle={handleDetalle}
                 onEliminar={handleEliminar}
-                onToggleVisibilidad={handleToggleVisibilidad}
+                // onToggleVisibilidad={handleToggleVisibilidad}
               />
             </div>
           ))}
