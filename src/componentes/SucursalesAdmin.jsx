@@ -4,6 +4,7 @@ import SucursalCard from "./SucursalCard";
 import ModalEditarDisponibilidad from "./ModalEditarDisponibilidad";
 import ModalCrearSucursal from "./ModalCrearSucursal";
 import { toast } from "react-toastify";
+import ModalDetalleSucursal from "./ModalDetalleSucursal";
 
 const SucursalesAdmin = () => {
   const apiUrl = import.meta.env.VITE_API_URL;
@@ -14,6 +15,8 @@ const SucursalesAdmin = () => {
   const [modalCrearOpen, setModalCrearOpen] = useState(false);
   const [sucursalSeleccionada, setSucursalSeleccionada] = useState(null);
   const [horariosSucursal, setHorariosSucursal] = useState([]);
+  const [modalDetalleOpen, setModalDetalleOpen] = useState(false);
+
 
 const handleGuardarDisponibilidad = async (nuevaDisp) => {
   if (!sucursalSeleccionada) return;
@@ -102,9 +105,16 @@ const handleEditarHorario = (id) => {
 };
 
 
-  const handleDetalle = (id) => {
-    console.log("Detalle", id);
-  };
+const handleDetalle = (id) => {
+  const suc = sucursales.find((s) => s.id === id);
+  if (!suc) {
+    toast.error("Sucursal no encontrada");
+    return;
+  }
+
+  setSucursalSeleccionada(suc);
+  setModalDetalleOpen(true);
+};
 
 const handleEliminar = async (id) => {
   if (!window.confirm("¿Estás segura de que querés eliminar esta sucursal?")) return;
@@ -177,12 +187,18 @@ const handleEliminar = async (id) => {
       />
 
       {/* Modal Disponibilidad */}
-<ModalEditarDisponibilidad
-  show={modalDispOpen}
-  handleClose={() => setModalDispOpen(false)}
-  horarios={horariosSucursal}
-  onSave={handleGuardarDisponibilidad}
-/>
+      <ModalEditarDisponibilidad
+        show={modalDispOpen}
+        handleClose={() => setModalDispOpen(false)}
+        horarios={horariosSucursal}
+        onSave={handleGuardarDisponibilidad}
+      />
+
+      <ModalDetalleSucursal
+        show={modalDetalleOpen}
+        handleClose={() => setModalDetalleOpen(false)}
+        sucursal={sucursalSeleccionada}
+      />
 
     </div>
   );
