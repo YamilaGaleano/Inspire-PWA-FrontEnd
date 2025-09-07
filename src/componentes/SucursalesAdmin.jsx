@@ -5,6 +5,8 @@ import ModalEditarDisponibilidad from "./ModalEditarDisponibilidad";
 import ModalCrearSucursal from "./ModalCrearSucursal";
 import { toast } from "react-toastify";
 import ModalDetalleSucursal from "./ModalDetalleSucursal";
+import ModalEditarSucursal from "./ModalEditarSucursal";
+
 
 const SucursalesAdmin = () => {
   const apiUrl = import.meta.env.VITE_API_URL;
@@ -16,20 +18,21 @@ const SucursalesAdmin = () => {
   const [sucursalSeleccionada, setSucursalSeleccionada] = useState(null);
   const [horariosSucursal, setHorariosSucursal] = useState([]);
   const [modalDetalleOpen, setModalDetalleOpen] = useState(false);
+  const [modalEditarOpen, setModalEditarOpen] = useState(false);
+
 
 
 const handleGuardarDisponibilidad = async (nuevaDisp) => {
   if (!sucursalSeleccionada) return;
 
-  // Transformar al formato que espera el backend
   const payload = nuevaDisp.map(d => ({
-    day: d.day, // ya es número de 0 (domingo) a 6 (sábado)
+    day: d.day, 
     isOpen: d.isOpen,
     openTime: d.openTime && d.openTime !== "" ? d.openTime : null,
     closeTime: d.closeTime && d.closeTime !== "" ? d.closeTime : null
   }));
 
-  console.log("Payload final:", payload); // ✅ Verificación
+  console.log("Payload final:", payload); 
 
   try {
     const response = await fetch(
@@ -83,73 +86,69 @@ const handleGuardarDisponibilidad = async (nuevaDisp) => {
     fetchSucursales();
   }, [apiUrl]);
 
-  // Acciones
   const handleEditarInfo = (id) => {
-    console.log("Editar info", id);
+    const suc = sucursales.find((s) => s.id === id);
+    if (!suc) return toast.error("Sucursal no encontrada");
+
+    setSucursalSeleccionada(suc);
+    setModalEditarOpen(true);
   };
 
-const handleEditarHorario = (id) => {
-  const suc = sucursales.find((s) => s.id === id);
-  if (!suc) {
-    toast.error("Sucursal no encontrada");
-    return;
-  }
-
-  setSucursalSeleccionada(suc);
-
-  // Importante: validamos que tenga schedules
-  const horarios = Array.isArray(suc.schedules) ? suc.schedules : [];
-
-  setHorariosSucursal(horarios);
-  setModalDispOpen(true);
-};
-
-
-const handleDetalle = (id) => {
-  const suc = sucursales.find((s) => s.id === id);
-  if (!suc) {
-    toast.error("Sucursal no encontrada");
-    return;
-  }
-
-  setSucursalSeleccionada(suc);
-  setModalDetalleOpen(true);
-};
-
-const handleEliminar = async (id) => {
-  if (!window.confirm("¿Estás segura de que querés eliminar esta sucursal?")) return;
-
-  try {
-    const response = await fetch(`${apiUrl}/api/Franchise/Delete/${id}`, {
-      method: "DELETE",
-      headers: {
-        Authorization: `Bearer ${sessionStorage.getItem("token")}`, // si tu API requiere autenticación
-      },
-    });
-
-    const data = await response.json();
-
-    if (response.ok && data.codigo === 200) {
-      toast.success("Sucursal eliminada correctamente");
-      fetchSucursales(); // actualizar listado
-    } else {
-      console.error("Respuesta del servidor:", data);
-      toast.error(data.mensaje || "No se pudo eliminar la sucursal");
+  const handleEditarHorario = (id) => {
+    const suc = sucursales.find((s) => s.id === id);
+    if (!suc) {
+      toast.error("Sucursal no encontrada");
+      return;
     }
-  } catch (error) {
-    console.error("Error:", error);
-    toast.error("Error al eliminar la sucursal");
-  }
-};
+
+    setSucursalSeleccionada(suc);
+
+    const horarios = Array.isArray(suc.schedules) ? suc.schedules : [];
+
+    setHorariosSucursal(horarios);
+    setModalDispOpen(true);
+  };
 
 
-  // const handleToggleVisibilidad = (id, visible) => {
-  //   console.log("Visibilidad", id, !visible);
-  // };
+  const handleDetalle = (id) => {
+    const suc = sucursales.find((s) => s.id === id);
+    if (!suc) {
+      toast.error("Sucursal no encontrada");
+      return;
+    }
+
+    setSucursalSeleccionada(suc);
+    setModalDetalleOpen(true);
+  };
+
+  const handleEliminar = async (id) => {
+    if (!window.confirm("¿Estás segura de que querés eliminar esta sucursal?")) return;
+
+    try {
+      const response = await fetch(`${apiUrl}/api/Franchise/Delete/${id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${sessionStorage.getItem("token")}`, // si tu API requiere autenticación
+        },
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.codigo === 200) {
+        toast.success("Sucursal eliminada correctamente");
+        fetchSucursales(); 
+      } else {
+        console.error("Respuesta del servidor:", data);
+        toast.error(data.mensaje || "No se pudo eliminar la sucursal");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      toast.error("Error al eliminar la sucursal");
+    }
+  };
 
   return (
     <div className="container py-4">
-      {/* Encabezado */}
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h1 className="h1">Sucursales</h1>
         <button onClick={() => setModalCrearOpen(true)} className="btn btn-dark">
@@ -157,7 +156,6 @@ const handleEliminar = async (id) => {
         </button>
       </div>
 
-      {/* Listado de sucursales */}
       {isLoading ? (
         <p className="text-center text-muted">Cargando sucursales...</p>
       ) : sucursales.length === 0 ? (
@@ -172,21 +170,18 @@ const handleEliminar = async (id) => {
                 onEditarHorario={handleEditarHorario}
                 onDetalle={handleDetalle}
                 onEliminar={handleEliminar}
-                // onToggleVisibilidad={handleToggleVisibilidad}
               />
             </div>
           ))}
         </div>
       )}
 
-      {/* Modal Crear */}
       <ModalCrearSucursal
         show={modalCrearOpen}
         handleClose={() => setModalCrearOpen(false)}
         onSucursalCreada={fetchSucursales}
       />
 
-      {/* Modal Disponibilidad */}
       <ModalEditarDisponibilidad
         show={modalDispOpen}
         handleClose={() => setModalDispOpen(false)}
@@ -199,6 +194,15 @@ const handleEliminar = async (id) => {
         handleClose={() => setModalDetalleOpen(false)}
         sucursal={sucursalSeleccionada}
       />
+
+      <ModalEditarSucursal
+        show={modalEditarOpen}
+        handleClose={() => setModalEditarOpen(false)}
+        sucursal={sucursalSeleccionada}
+        onGuardado={fetchSucursales}
+      />
+
+
 
     </div>
   );
