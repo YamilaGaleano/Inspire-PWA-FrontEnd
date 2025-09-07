@@ -101,7 +101,7 @@ const Colaboradores = () => {
                       <Card.Body>
                         <Card.Title className="fw-bold">{colab.name}</Card.Title>
                         <Card.Text>
-                          Valoración: ⭝ {score}
+                          Valoración: {score}
                         </Card.Text>
                         {/* Sin botón de reservar */}
                       </Card.Body>
