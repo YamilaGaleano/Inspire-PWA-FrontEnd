@@ -33,19 +33,30 @@ const ReservaEquipo = () => {
     setColaboradorSeleccionado(colab);
     localStorage.setItem('colaboradorSeleccionado', JSON.stringify(colab));
   };
+  const handleSeleccionAleatoria = () => {
+  if (colaboradores.length === 0) return; // si no hay colaboradores, no hace nada
+  const indexAleatorio = Math.floor(Math.random() * colaboradores.length);
+  const colabAleatorio = colaboradores[indexAleatorio];
+
+  setSeleccionado(colabAleatorio.id);
+  setColaboradorSeleccionado(colabAleatorio);
+  localStorage.setItem('colaboradorSeleccionado', JSON.stringify(colabAleatorio));
+  };
+
 
   return (
     <div className="contenido-panel">
       <h2 className="fw-bold mb-4">Selecciona a un profesional del equipo</h2>
       <div className="colaboradores-grid">
-        <div
-          className={`card-colaborador-Reserva ${seleccionado === "random" ? "seleccionado" : ""}`}
-          onClick={() => handleSeleccion({ id: "random", name: "Cualquier profesional" })}
-        >
-          <div className="icono-aleatorio">🔀</div>
-          <div className="nombre">Cualquier profesional</div>
-          <div className="sub">Máxima disponibilidad</div>
-        </div>
+      <div
+        className={`card-colaborador-Reserva ${seleccionado === "random" ? "seleccionado" : ""}`}
+        onClick={handleSeleccionAleatoria}
+      >
+        <div className="icono-aleatorio">🔀</div>
+        <div className="nombre">Cualquier profesional</div>
+        <div className="sub">Máxima disponibilidad</div>
+      </div>
+
 
         {colaboradores.map((colab) => (
           <div
