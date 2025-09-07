@@ -180,10 +180,10 @@ const HistorialReservas = () => {
             'Filtrar'
           )}
         </Button>
-
+{/* 
         <Button variant="success" onClick={() => setShowModalCrear(true)}>
           <FaPlus className="me-2" /> Crear Reserva
-        </Button>
+        </Button> */}
       </Form>
 
       <Table bordered hover responsive className="servicios-table">

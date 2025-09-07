@@ -115,11 +115,11 @@ const Footer = () => {
               <li>📞 <a className="text-white text-decoration-none" href={telHref}>{phoneDisplay}</a></li>
               <li>✉️ <a className="text-white text-decoration-none" href={`mailto:${emailFallback}`}>{emailFallback}</a></li>
               <li>📍 {cityFallback}</li>
-              <li>
+              {/* <li>
                 <Link to="/contacto#mapa" className="btn btn-sm btn-outline-light mt-2">
                   Ver mapa y rutas
                 </Link>
-              </li>
+              </li> */}
             </ul>
           </Col>
 

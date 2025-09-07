@@ -47,7 +47,7 @@ const ResumenReserva = () => {
           <hr className="my-3" />
           <div className="d-flex align-items-center gap-2">
             <img
-              src={`/assets/${colaboradorSeleccionado.photo.url}`}
+              src={`${colaboradorSeleccionado.photo.url}`}
               alt={colaboradorSeleccionado.name}
               className="resumen-colaborador-img"
             />

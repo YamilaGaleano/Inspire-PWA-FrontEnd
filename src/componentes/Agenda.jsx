@@ -252,13 +252,13 @@ const Agenda = () => {
           )}
         </Modal.Body>
         <Modal.Footer>
-          <Button
+          {/* <Button
             variant="secondary"
             onClick={handleCloseModal}
             disabled={isUpdating}
           >
             Cerrar
-          </Button>
+          </Button> */}
           <Button
             variant="danger"
             disabled={isUpdating}

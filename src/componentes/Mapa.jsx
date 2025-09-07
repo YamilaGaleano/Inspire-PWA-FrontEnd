@@ -174,11 +174,11 @@ export default function Mapa() {
               Ver ruta en {googleApiKey ? "Google Maps" : "OpenStreetMap"} <span className="mapa-cta-chev" aria-hidden>↗</span>
             </a>
 
-            {!googleApiKey && (
+            {/* {!googleApiKey && (
               <small className="mapa-note">
                 * Mostrando mapa con OpenStreetMap (sin API key). Para usar Google Maps Embed, definí <code>VITE_GOOGLE_MAPS_API_KEY</code>.
               </small>
-            )}
+            )} */}
           </aside>
         </div>
       </div>
