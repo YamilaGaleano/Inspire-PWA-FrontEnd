@@ -22,19 +22,25 @@ const BookingSteps = () => {
   // useEffect(() => {
   // Fallbacks por si recargaste la página
   const svc = servicioSeleccionado ?? JSON.parse(localStorage.getItem('servicioSeleccionado') || 'null');
-  const col = colaboradorSeleccionado ?? 'null';
-  const slot = horariosSeleccionados ?? 'null';
-  const hasSlot = Array.isArray(slot) ? slot.length > 0 : !!slot;
+const col = colaboradorSeleccionado ?? JSON.parse(localStorage.getItem('colaboradorSeleccionado') || 'null');
+const slot = horariosSeleccionados ?? JSON.parse(localStorage.getItem('horariosSeleccionados') || 'null');
 
-const  guards = {
-    "/reserva/servicios": true,
-    "/reserva/equipo":    !!svc,
-    "/reserva/horario":   !!svc && !!col,
-    "/reserva/confirmar": !!svc && !!col && !!hasSlot,
-  };
+  // const hasSlot = Array.isArray(slot) ? slot.length > 0 : !!slot;
+console.log("ser", servicioSeleccionado);
+console.log("col", colaboradorSeleccionado);
+console.log("slot", slot);
+const hasSlot = Array.isArray(slot) ? slot.length > 0 : false;
+
+const guards = {
+  "/reserva/servicios": true,
+  "/reserva/equipo":    !!svc,
+  "/reserva/horario":   !!svc && !!col,
+  "/reserva/confirmar": !!svc && !!col && hasSlot,
+};
+
   // }, [colaboradorSeleccionado || servicioSeleccionado]);
   
-
+console.log("guards", guards);
 
   return (
     <div className="custom-breadcrumb">
