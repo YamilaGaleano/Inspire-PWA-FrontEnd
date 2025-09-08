@@ -10,7 +10,7 @@ const ReservaEquipo = () => {
   const [colaboradores, setColaboradores] = useState([]);
   const [seleccionado, setSeleccionado] = useState(null);
   const apiUrl = import.meta.env.VITE_API_URL;
-  const { setColaboradorSeleccionado, servicioSeleccionado} = useReserva();
+  const { setColaboradorSeleccionado, servicioSeleccionado, colaboradorSeleccionado, setHorariosSeleccionados,setHorarios } = useReserva();
 
   useEffect(() => {
     if (!servicioSeleccionado && servicioSeleccionado.id ==null) return;
@@ -26,6 +26,12 @@ const ReservaEquipo = () => {
       })
       .catch((err) => console.error("Error en fetch:", err));
   }, [servicioSeleccionado]);
+
+    useEffect(() => {
+      localStorage.removeItem('horariosSeleccionados');
+      setHorariosSeleccionados([]);
+      setHorarios([]);
+  }, []);
 
 
   const handleSeleccion = (colab) => {
