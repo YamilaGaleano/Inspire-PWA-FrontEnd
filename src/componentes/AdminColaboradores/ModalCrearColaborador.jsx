@@ -55,8 +55,6 @@ const ModalCrearColaborador = ({ show, handleClose, onColaboradorCreado }) => {
       const res = await fetch(`${apiUrl}/api/Franchise`);
       const data = await res.json();
 
-      console.log("Respuesta de franquicias:", data);
-
       if (res.ok && data.codigo === 200 && Array.isArray(data.sucursales)) {
         setFranchises(data.sucursales);
       } else {
@@ -75,7 +73,6 @@ const ModalCrearColaborador = ({ show, handleClose, onColaboradorCreado }) => {
       ...prev,
       franchiseId: id,
     }));
-    fetchUsuarios(id);
   };
 
   const handlePhotoChange = async (e) => {

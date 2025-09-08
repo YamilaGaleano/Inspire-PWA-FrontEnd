@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 
 
 const ReservaServicios = () => {
-  const {servicios, servicioSeleccionado, setServicios, setServicioSeleccionado, setColaboradorSeleccionado} = useReserva();
+  const {servicios, servicioSeleccionado, setServicios, setServicioSeleccionado, setColaboradorSeleccionado, setHorariosSeleccionados , setHorarios} = useReserva();
 
   
   useEffect(() => {
@@ -15,6 +15,15 @@ const ReservaServicios = () => {
       setServicioSeleccionado(JSON.parse(serviciosSeleccionado));
     }
   }, []);
+
+    useEffect(() => {
+
+      localStorage.removeItem('colaboradorSeleccionado');
+      localStorage.removeItem('horariosSeleccionados');
+      setColaboradorSeleccionado(null);
+      setHorariosSeleccionados([]);
+      setHorarios([]);
+  }, [servicioSeleccionado]);
 
 
   return (
