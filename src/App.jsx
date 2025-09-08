@@ -92,7 +92,7 @@ function App() {
         <Route
           path="perfil"
           element={
-            <RequireRole allow={['admin']}>
+            <RequireRole allow={['admin', 'collaborator']}>
               <PerfilUsuario />
             </RequireRole>
           }
