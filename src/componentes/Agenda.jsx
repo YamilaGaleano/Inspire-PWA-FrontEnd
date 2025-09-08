@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { Calendar, momentLocalizer } from "react-big-calendar";
 import moment from "moment";
 import "react-big-calendar/lib/css/react-big-calendar.css";
-import { Modal, Button, Form } from "react-bootstrap";
+import { Modal, Button, Form, Row, Col, Badge } from "react-bootstrap";
 import ModalCrearReserva from "./ModalCrearReserva";
-import { FaPlus } from 'react-icons/fa';
+import { FaPlus } from "react-icons/fa";
 
 const localizer = momentLocalizer(moment);
 
@@ -13,9 +13,7 @@ const Agenda = () => {
   const [eventoSeleccionado, setEventoSeleccionado] = useState(null);
   const [vistaActual, setVistaActual] = useState("week");
   const [fechaActual, setFechaActual] = useState(new Date());
-
   const [isUpdating, setIsUpdating] = useState(false);
-
   const [showDisableModal, setShowDisableModal] = useState(false);
   const [disableStart, setDisableStart] = useState("");
   const [disableEnd, setDisableEnd] = useState("");
@@ -28,18 +26,43 @@ const Agenda = () => {
     obtenerReservas();
   }, []);
 
+  const traducirEstado = (estado) => {
+    const mapaEstados = {
+      Available: "Disponible",
+      Reserved: "Reservado",
+      Cancelled: "Cancelado",
+      Completed: "Completado",
+      Pending: "Pendiente",
+      Unavailable: "No Disponible",
+      Confirmado: "Confirmado",
+    };
+
+    return mapaEstados[estado] || estado;
+  };
+
+  const obtenerColorPorEstado = (estado) => {
+    const colores = {
+      Completed: "#28a745", // Verde para completado
+      Cancelled: "#6c757d", // Gris para cancelado
+      Available: "#17a2b8", // Azul claro para disponible
+      Reserved: "#007bff", // Azul para reservado
+      Pending: "#ffc107", // Amarillo para pendiente
+      Unavailable: "#dc3545", // Rojo para no disponible
+      Confirmado: "#007bff", // Azul para confirmado
+    };
+
+    return colores[estado] || "#007bff"; // Azul por defecto
+  };
+
   const obtenerReservas = async () => {
     try {
       const colaboradorId = sessionStorage.getItem("user");
-      // if (role === "Admin") {
-      //   const url = `${apiUrl}/api/Appointment/GetAppointmentsFiltered`;
-      //   const response = await fetch(url);
-      // } else {
-      //   const url = `${apiUrl}/api/Appointment/GetAppointmentsFiltered?collaboratorId=${colaboradorId}`;
-      //   const response = await fetch(url);
-      // }
+      const baseUrl = `${apiUrl}/api/Appointment/GetAppointmentsFiltered`;
+      const url =
+        role === "Admin"
+          ? baseUrl
+          : `${baseUrl}?collaboratorId=${colaboradorId}`;
 
-      const url = `${apiUrl}/api/Appointment/GetAppointmentsFiltered?collaboratorId=${colaboradorId}`;
       const response = await fetch(url);
 
       if (!response.ok) {
@@ -55,26 +78,33 @@ const Agenda = () => {
       console.log("Reservas (raw):", data);
 
       if (data.codigo === 200 && Array.isArray(data.appointmentSlots)) {
-        // límites por día completo
         const inicioHoy = moment().startOf("day");
         const finMes = moment().add(1, "month").endOf("day");
 
         const eventosFormateados = data.appointmentSlots
           .map((r) => {
-            // r.appointmentDate trae offset: ej. "2025-08-28T13:00:00-03:00"
-            // parseZone respeta ese offset del backend
             const mStart = moment.parseZone(r.appointmentDate);
             const mEnd = mStart.clone().add(r.duration || 30, "minutes");
 
             return {
               id: r.appointmentID,
               title: `${r.serviceName} con ${r.clientName || "Cliente"}`,
-              start: mStart.toDate(), // Date correcta para RBC
+              start: mStart.toDate(),
               end: mEnd.toDate(),
               servicio: r.serviceName,
               cliente: r.clientName,
               estado: r.status || "Confirmado",
               duracion: r.duration || 30,
+              colaborador: r.collaboratorName,
+              style: {
+                backgroundColor: obtenerColorPorEstado(r.status),
+                color: "white",
+                borderRadius: "4px",
+                border: "none",
+                opacity: r.status === "Cancelled" ? 0.7 : 1,
+                fontSize: "12px",
+                padding: "2px 4px",
+              },
             };
           })
           .filter((e) => {
@@ -95,50 +125,49 @@ const Agenda = () => {
 
   const handleSelectEvent = (event) => setEventoSeleccionado(event);
   const handleCloseModal = () => setEventoSeleccionado(null);
+
   const actualizarEstadoEvento = async (estadoDestino) => {
     if (!eventoSeleccionado?.id) return;
     setIsUpdating(true);
     try {
       const appointmentId = eventoSeleccionado.id;
       console.log("estado: ", estadoDestino);
+
       if (estadoDestino === "Cancelado") {
         const resp = await fetch(
           `${apiUrl}/api/Appointment/CancelAppointment?appointmentId=${appointmentId}`,
-          {
-            method: "POST",
-          }
+          { method: "POST" }
         );
-        if (!resp.ok) {
-          const txt = await resp.text();
-          throw new Error(
-            `Error ${resp.status}: ${txt || "No se pudo actualizar el estado."}`
-          );
-        }
+        if (!resp.ok) throw new Error("Error al cancelar el turno");
       }
+
       if (estadoDestino === "Cerrado") {
         const resp = await fetch(
           `${apiUrl}/api/Appointment/CompleteAppointment?appointmentId=${appointmentId}`,
-          {
-            method: "POST",
-          }
+          { method: "POST" }
         );
-        if (!resp.ok) {
-          const txt = await resp.text();
-          throw new Error(
-            `Error ${resp.status}: ${txt || "No se pudo actualizar el estado."}`
-          );
-        }
+        if (!resp.ok) throw new Error("Error al completar el turno");
       }
 
       setEventos((prev) =>
         prev.map((ev) =>
-          ev.id === appointmentId ? { ...ev, estado: estadoDestino } : ev
+          ev.id === appointmentId
+            ? {
+                ...ev,
+                estado: estadoDestino,
+                style: {
+                  ...ev.style,
+                  backgroundColor: obtenerColorPorEstado(estadoDestino),
+                },
+              }
+            : ev
         )
       );
 
       setEventoSeleccionado((prev) =>
         prev ? { ...prev, estado: estadoDestino } : prev
       );
+
       obtenerReservas();
       handleCloseModal();
     } catch (e) {
@@ -149,14 +178,12 @@ const Agenda = () => {
     }
   };
 
-  // Ventana visible del día
   const minHour = new Date(1970, 0, 1, 8, 0, 0);
   const maxHour = new Date(1970, 0, 1, 22, 0, 0);
 
   const handleConfirmDisable = async () => {
     try {
       const colaboradorId = sessionStorage.getItem("user");
-
       const payload = {
         userId: colaboradorId,
         startTime: disableStart,
@@ -174,11 +201,10 @@ const Agenda = () => {
 
       if (!response.ok) throw new Error("Error al deshabilitar los turnos");
 
-      console.log("Turnos deshabilitados correctamente");
       setShowDisableModal(false);
       setDisableStart("");
       setDisableEnd("");
-      obtenerReservas(); // refrescar calendario
+      obtenerReservas();
     } catch (err) {
       console.error(err);
       alert("No se pudieron deshabilitar los turnos.");
@@ -186,104 +212,166 @@ const Agenda = () => {
   };
 
   return (
-    <div style={{ height: "85vh", padding: "1rem" }}>
-      <h2 className="mb-3">Agenda</h2>
-      <Button variant="danger" onClick={() => setShowDisableModal(true)}>
-        Deshabilitar turno
-      </Button>
-      <Button variant="success" onClick={() => setShowModalCrear(true)}>
-        <FaPlus className="me-2" /> Crear Reserva
-      </Button>
+    <div
+      style={{ height: "85vh", padding: "1rem" }}
+      className="agenda-container"
+    >
+      {/* Header responsive */}
+      <Row className="align-items-center mb-3">
+        <Col xs={12} md={6}>
+          <h2 className="mb-2 mb-md-0">Agenda</h2>
+        </Col>
+        <Col xs={12} md={6}>
+          <div className="d-flex flex-wrap gap-2 justify-content-md-end">
+            <Button
+              variant="outline-danger"
+              size="sm"
+              onClick={() => setShowDisableModal(true)}
+            >
+              Deshabilitar turno
+            </Button>
+            <Button
+              variant="success"
+              size="sm"
+              onClick={() => setShowModalCrear(true)}
+            >
+              <FaPlus className="me-1" /> Crear Reserva
+            </Button>
+          </div>
+        </Col>
+      </Row>
 
-      <Calendar
-        localizer={localizer}
-        events={eventos}
-        startAccessor="start"
-        endAccessor="end"
-        defaultView="week"
-        view={vistaActual}
-        onView={setVistaActual}
-        views={["month", "week", "day"]}
-        date={fechaActual}
-        onNavigate={setFechaActual}
-        onSelectEvent={handleSelectEvent}
-        style={{ height: "100%" }}
-        min={minHour}
-        max={maxHour}
-        dayPropGetter={(date) => {
-          if (date.getDay() === 0) {
-            return {
-              className: "dia-inhabilitado",
-              style: {
-                backgroundColor: "#f8f9fa",
-                textDecoration: "line-through",
-                color: "#888",
-              },
-            };
-          }
-          return {};
-        }}
-      />
+      {/* Calendar */}
+      <div style={{ height: "calc(100% - 80px)" }}>
+        <Calendar
+          localizer={localizer}
+          events={eventos}
+          startAccessor="start"
+          endAccessor="end"
+          defaultView="week"
+          view={vistaActual}
+          onView={setVistaActual}
+          views={["month", "week", "day"]}
+          date={fechaActual}
+          onNavigate={setFechaActual}
+          onSelectEvent={handleSelectEvent}
+          style={{ height: "100%" }}
+          min={minHour}
+          max={maxHour}
+          eventPropGetter={(event) => ({
+            style: event.style,
+          })}
+          dayPropGetter={(date) => {
+            if (date.getDay() === 0) {
+              return {
+                className: "dia-inhabilitado",
+                style: {
+                  backgroundColor: "#f8f9fa",
+                  textDecoration: "line-through",
+                  color: "#888",
+                },
+              };
+            }
+            return {};
+          }}
+        />
+      </div>
 
-      <Modal show={!!eventoSeleccionado} onHide={handleCloseModal}>
+      {/* Modal Detalle del Turno */}
+      <Modal show={!!eventoSeleccionado} onHide={handleCloseModal} centered>
         <Modal.Header closeButton>
-          <Modal.Title>Detalle del turno</Modal.Title>
+          <Modal.Title>
+            {eventoSeleccionado?.estado === "Unavailable"
+              ? "Turnos deshabilitados"
+              : "Detalle del turno"}
+          </Modal.Title>
         </Modal.Header>
         <Modal.Body>
           {eventoSeleccionado && (
             <div>
               <p>
-                <strong>Cliente:</strong> {eventoSeleccionado.cliente}
-              </p>
-              <p>
-                <strong>Servicio:</strong> {eventoSeleccionado.servicio}
-              </p>
-              <p>
-                <strong>Duración:</strong> {eventoSeleccionado.duracion} min
-              </p>
-              <p>
                 <strong>Hora de inicio:</strong>{" "}
                 {moment(eventoSeleccionado.start).format("HH:mm")}
               </p>
               <p>
-                <strong>Estado:</strong> {eventoSeleccionado.estado}
+                <strong>Colaborador:</strong> {eventoSeleccionado.colaborador}
               </p>
+              <p>
+                <strong>Estado:</strong>{" "}
+                <Badge
+                  bg={
+                    eventoSeleccionado.estado === "Completed"
+                      ? "success"
+                      : eventoSeleccionado.estado === "Cancelled"
+                      ? "secondary"
+                      : "primary"
+                  }
+                >
+                  {traducirEstado(eventoSeleccionado.estado)}
+                </Badge>
+              </p>
+              {eventoSeleccionado.estado !== "Unavailable" && (
+                <>
+                  <p>
+                    <strong>Cliente:</strong> {eventoSeleccionado.cliente}
+                  </p>
+                  <p>
+                    <strong>Servicio:</strong> {eventoSeleccionado.servicio}
+                  </p>
+                  <p>
+                    <strong>Duración:</strong> {eventoSeleccionado.duracion} min
+                  </p>
+                </>
+              )}
             </div>
           )}
         </Modal.Body>
-        <Modal.Footer>
+        <Modal.Footer className="d-flex flex-wrap gap-2">
           {/* <Button
-            variant="secondary"
+            variant="outline-secondary"
             onClick={handleCloseModal}
             disabled={isUpdating}
+            size="sm"
           >
             Cerrar
           </Button> */}
           <Button
-            variant="danger"
-            disabled={isUpdating}
+            variant="outline-danger"
+            disabled={isUpdating || eventoSeleccionado?.estado === "Cancelled"}
             onClick={() => {
               if (confirm("¿Cancelar este turno?"))
                 actualizarEstadoEvento("Cancelado");
             }}
+            size="sm"
           >
             {isUpdating ? "Cancelando..." : "Cancelar turno"}
           </Button>
-          <Button
-            variant="success"
-            disabled={isUpdating}
-            onClick={() => {
-              if (confirm("¿Marcar como cerrado/realizado?"))
-                actualizarEstadoEvento("Cerrado");
-            }}
-          >
-            {isUpdating ? "Guardando..." : "Cerrar turno"}
-          </Button>
+          {eventoSeleccionado?.estado !== "Unavailable" && (
+            <>
+              <Button
+                variant="outline-success"
+                disabled={
+                  isUpdating || eventoSeleccionado?.estado === "Completed"
+                }
+                onClick={() => {
+                  if (confirm("¿Marcar como cerrado/realizado?"))
+                    actualizarEstadoEvento("Cerrado");
+                }}
+                size="sm"
+              >
+                {isUpdating ? "Guardando..." : "Cerrar turno"}
+              </Button>
+            </>
+          )}
         </Modal.Footer>
       </Modal>
 
-      {/* Modal para deshabilitar rango */}
-      <Modal show={showDisableModal} onHide={() => setShowDisableModal(false)}>
+      {/* Modal Deshabilitar Turnos */}
+      <Modal
+        show={showDisableModal}
+        onHide={() => setShowDisableModal(false)}
+        centered
+      >
         <Modal.Header closeButton>
           <Modal.Title>Deshabilitar turnos</Modal.Title>
         </Modal.Header>
@@ -295,6 +383,7 @@ const Agenda = () => {
                 type="datetime-local"
                 value={disableStart}
                 onChange={(e) => setDisableStart(e.target.value)}
+                size="sm"
               />
             </Form.Group>
             <Form.Group>
@@ -303,14 +392,16 @@ const Agenda = () => {
                 type="datetime-local"
                 value={disableEnd}
                 onChange={(e) => setDisableEnd(e.target.value)}
+                size="sm"
               />
             </Form.Group>
           </Form>
         </Modal.Body>
         <Modal.Footer>
           <Button
-            variant="secondary"
+            variant="outline-secondary"
             onClick={() => setShowDisableModal(false)}
+            size="sm"
           >
             Cancelar
           </Button>
@@ -318,12 +409,14 @@ const Agenda = () => {
             variant="danger"
             onClick={handleConfirmDisable}
             disabled={!disableStart || !disableEnd}
+            size="sm"
           >
             Confirmar
           </Button>
         </Modal.Footer>
       </Modal>
-      {/* Modal para crear reserva */}
+
+      {/* Modal Crear Reserva */}
       <ModalCrearReserva
         show={showModalCrear}
         handleClose={() => {

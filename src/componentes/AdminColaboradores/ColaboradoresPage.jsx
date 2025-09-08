@@ -1,8 +1,18 @@
 import { useEffect, useState } from "react";
-import { Table, Button, Modal, Image, Form } from "react-bootstrap";
+import {
+  Table,
+  Button,
+  Modal,
+  Image,
+  Form,
+  Card,
+  Row,
+  Col,
+} from "react-bootstrap";
 import { FaPlus, FaEdit, FaTrash } from "react-icons/fa";
 import ModalCrearColaborador from "./ModalCrearColaborador";
 import ModalEditarColaborador from "./ModalEditarColaborador";
+import ModalEliminarColaborador from "./ModalEliminarColaborador";
 import { toast } from "react-toastify";
 
 const ColaboradoresPage = () => {
@@ -16,28 +26,38 @@ const ColaboradoresPage = () => {
   const [colaboradorParaFoto, setColaboradorParaFoto] = useState(null);
   const [previewNuevaFoto, setPreviewNuevaFoto] = useState(null);
   const [fotoBase64, setFotoBase64] = useState(null);
-  
+  const [loadingEliminar, setLoadingEliminar] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const apiUrl = import.meta.env.VITE_API_URL;
 
-  // fetch inicial para cargar la tabla de colaboradores
   useEffect(() => {
-    fetch(`${apiUrl}/api/User/GetAll`, {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${sessionStorage.getItem("token")}`,
-      },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.codigo === 200) {
-          setColaboradores(data.usuarios);
-        } else {
-          console.error(data.mensaje);
-        }
-      })
-      .catch((err) => console.error("Error: ", err));
+    obtenerColaboradores();
   }, []);
+
+  const obtenerColaboradores = async () => {
+    try {
+      setLoading(true);
+      const response = await fetch(`${apiUrl}/api/User/GetAll`, {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${sessionStorage.getItem("token")}`,
+        },
+      });
+      const data = await response.json();
+      if (data.codigo === 200) {
+        setColaboradores(data.usuarios);
+      } else {
+        console.error(data.mensaje);
+        toast.error("Error al cargar colaboradores");
+      }
+    } catch (err) {
+      console.error("Error: ", err);
+      toast.error("Error de conexión");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const toBase64 = (file) =>
     new Promise((resolve, reject) => {
@@ -51,6 +71,7 @@ const ColaboradoresPage = () => {
     setColaboradorSeleccionado(colaborador);
     setShowModalEditar(true);
   };
+
   const handleEliminar = (colaborador) => {
     setColaboradorAEliminar(colaborador);
     setShowModalEliminar(true);
@@ -66,29 +87,12 @@ const ColaboradoresPage = () => {
   };
 
   const handleColaboradorCreado = async () => {
-    try {
-      const res = await fetch(`${apiUrl}/api/User/GetAll`, {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${sessionStorage.getItem("token")}`,
-        },
-      });
-      const data = await res.json();
-      console.log("Usuarios actualizados:", data.usuarios);
-      if (data.codigo === 200) {
-        setColaboradores(data.usuarios);
-      } else {
-        toast.error("Error al refrescar usuarios");
-      }
-    } catch {
-      toast.error("Error al obtener los usuarios");
-    }
-
+    await obtenerColaboradores();
     setShowModalCrear(false);
   };
 
-  // confirmación de eliminar y fetch a api para eliminar
   const confirmarEliminacion = async () => {
+    setLoadingEliminar(true);
     try {
       const res = await fetch(
         `${apiUrl}/api/User/Delete/${colaboradorAEliminar.id}`,
@@ -104,10 +108,8 @@ const ColaboradoresPage = () => {
       const data = await res.json();
 
       if (data.codigo === 200) {
-        setColaboradores(
-          colaboradores.filter(
-            (colaborador) => colaborador.id !== colaboradorAEliminar.id
-          )
+        setColaboradores((prev) =>
+          prev.filter((c) => c.id !== colaboradorAEliminar.id)
         );
         toast.success("Usuario eliminado correctamente");
       } else {
@@ -115,125 +117,246 @@ const ColaboradoresPage = () => {
       }
     } catch (err) {
       console.error("Error: ", err);
+      toast.error("Error al eliminar usuario");
     } finally {
+      setLoadingEliminar(false);
       setShowModalEliminar(false);
       setColaboradorAEliminar(null);
     }
   };
 
-  return (
-    <div className="servicios-container">
-      <div className="servicios-header-mb-3">
-        <h2>Usuarios</h2>
-        <Button variant="success" onClick={() => setShowModalCrear(true)}>
-          <FaPlus className="me-2" /> Nuevo usuario
-        </Button>
+  if (loading) {
+    return (
+      <div
+        className="d-flex justify-content-center align-items-center"
+        style={{ height: "50vh" }}
+      >
+        <div className="text-center">
+          <div className="spinner-border text-primary" role="status">
+            <span className="visually-hidden">Cargando...</span>
+          </div>
+          <p className="mt-2">Cargando colaboradores...</p>
+        </div>
       </div>
-      <Table bordered hover responsive className="servicios-table">
-        <thead className="table-header">
-          <tr>
-            <th className="numeric" />
-            <th className="numeric">Nombre</th>
-            <th className="numeric">Email</th>
-            <th className="numeric">Telefono</th>
-            <th className="numeric">Rol</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          {colaboradores.map((colaborador) => (
-            <tr key={colaborador.id}>
-              <td>
-                <div
-                  className="foto-wrapper"
-                  onClick={() => {
-                    setColaboradorParaFoto(colaborador);
-                    setPreviewNuevaFoto(colaborador.photo?.url);
-                    setShowModalFoto(true);
-                  }}
-                >
+    );
+  }
+
+  return (
+    <div className="container-fluid py-3">
+      {/* Header */}
+      <Row className="align-items-center mb-4">
+        <Col xs={12} md={6}>
+          <h1 className="h3 mb-2 mb-md-0">Gestión de Usuarios</h1>
+          <p className="text-muted mb-0 d-none d-md-block">
+            Administra los usuarios del sistema
+          </p>
+        </Col>
+        <Col xs={12} md={2} className="text-md-end">
+          <Button
+            variant="success"
+            onClick={() => setShowModalCrear(true)}
+            size="sm"
+            className="w-100 w-md-auto"
+            style={{ minWidth: "auto" }}
+          >
+            <FaPlus className="me-1" />
+            <span className="d-none d-md-inline">Nuevo</span>
+            <span className="d-md-none">Nuevo usuario</span>
+          </Button>
+        </Col>
+      </Row>
+
+      {/* Cards para vista móvil */}
+      <div className="d-md-none">
+        {colaboradores.length === 0 ? (
+          <Card className="text-center py-4">
+            <Card.Body>
+              <p className="text-muted mb-0">No hay usuarios registrados</p>
+            </Card.Body>
+          </Card>
+        ) : (
+          colaboradores.map((colaborador) => (
+            <Card key={colaborador.id} className="mb-3 shadow-sm">
+              <Card.Body>
+                <div className="d-flex align-items-center mb-3">
                   <Image
-                    src={colaborador.photo.url || "https://i.pravatar.cc/100"}
+                    src={colaborador.photo?.url || "https://i.pravatar.cc/100"}
                     roundedCircle
                     width={60}
                     height={60}
-                    className="foto-editable"
+                    style={{
+                      width: 60,
+                      height: 60,
+                      objectFit: "cover",
+                      border: "2px solid #dee2e6",
+                    }}
                     onClick={() => {
                       setColaboradorParaFoto(colaborador);
                       setPreviewNuevaFoto(colaborador.photo?.url);
                       setShowModalFoto(true);
                     }}
-                    style={{
-                      width: 60,
-                      height: 60,
-                      borderRadius: "50%",
-                      objectFit: "cover",
-                      cursor: "pointer",
-                      border: "2px solid #ddd",
-                    }}
+                    className="cursor-pointer"
                   />
-                  <span className="icono-editar">
-                    <i className="fas fa-edit"></i>
-                  </span>
+                  <div className="ms-3">
+                    <h6 className="mb-0">{colaborador.name}</h6>
+                    <small className="text-muted">{colaborador.email}</small>
+                  </div>
                 </div>
-              </td>
-              <td className="numeric">{colaborador.name}</td>
-              <td className="numeric">{colaborador.email}</td>
-              <td className="numeric">{colaborador.phone}</td>
-              <td className="numeric">{colaborador.role}</td>
-              <td className="numeric">
-                {colaborador.franchise?.name || "No asignada"}
-              </td>
-              <td>
-                <div className="d-flex flex-wrap gap-2">
+
+                <Row className="small mb-2">
+                  <Col xs={6}>
+                    <strong>Teléfono:</strong>
+                    <br />
+                    {colaborador.phone || "N/A"}
+                  </Col>
+                  <Col xs={6}>
+                    <strong>Rol:</strong>
+                    <br />
+                    {colaborador.role}
+                  </Col>
+                </Row>
+
+                <div className="mb-2">
+                  <strong>Sucursal:</strong>
+                  <br />
+                  {colaborador.franchise?.name || "No asignada"}
+                </div>
+
+                <div className="d-flex gap-2 mt-3">
                   <Button
-                    className="action-btn btn-editar"
+                    variant="outline-primary"
                     size="sm"
                     onClick={() => handleEditar(colaborador)}
+                    className="flex-fill"
                   >
                     <FaEdit className="me-1" /> Editar
                   </Button>
                   <Button
-                    className="action-btn btn-eliminar"
+                    variant="outline-danger"
                     size="sm"
                     onClick={() => handleEliminar(colaborador)}
+                    className="flex-fill"
                   >
                     <FaTrash className="me-1" /> Eliminar
                   </Button>
                 </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </Table>
+              </Card.Body>
+            </Card>
+          ))
+        )}
+      </div>
 
-      {/* Modal confirmación de eliminación */}
-      <Modal
+      {/* Table para desktop */}
+      <div className="d-none d-md-block">
+        <Card>
+          <Card.Body className="p-0">
+            <div className="table-responsive">
+              <Table hover className="mb-0">
+                <thead className="bg-light">
+                  <tr>
+                    <th style={{ width: "80px" }}>Foto</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                    <th>Rol</th>
+                    <th>Sucursal</th>
+                    <th style={{ width: "150px" }}>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {colaboradores.length === 0 ? (
+                    <tr>
+                      <td colSpan={7} className="text-center py-4">
+                        <p className="text-muted mb-0">
+                          No hay usuarios registrados
+                        </p>
+                      </td>
+                    </tr>
+                  ) : (
+                    colaboradores.map((colaborador) => (
+                      <tr key={colaborador.id}>
+                        <td>
+                          <div
+                            className="foto-editable-container"
+                            onClick={() => {
+                              setColaboradorParaFoto(colaborador);
+                              setPreviewNuevaFoto(colaborador.photo?.url);
+                              setShowModalFoto(true);
+                            }}
+                          >
+                            <Image
+                              src={
+                                colaborador.photo?.url ||
+                                "https://i.pravatar.cc/100"
+                              }
+                              roundedCircle
+                              width={50}
+                              height={50}
+                              style={{
+                                width: 45,
+                                height: 45,
+                                objectFit: "cover",
+                                border: "2px solid #dee2e6",
+                                transition: "opacity 0.2s ease",
+                              }}
+                              onClick={() => {
+                                setColaboradorParaFoto(colaborador);
+                                setPreviewNuevaFoto(colaborador.photo?.url);
+                                setShowModalFoto(true);
+                              }}
+                            />
+                          </div>
+                        </td>
+                        <td className="align-middle">{colaborador.name}</td>
+                        <td className="align-middle">{colaborador.email}</td>
+                        <td className="align-middle">
+                          {colaborador.phone || "N/A"}
+                        </td>
+                        <td className="align-middle">
+                          <span className="badge bg-primary">
+                            {colaborador.role}
+                          </span>
+                        </td>
+                        <td className="align-middle">
+                          {colaborador.franchise?.name || "No asignada"}
+                        </td>
+                        <td className="align-middle">
+                          <div className="d-flex gap-2">
+                            <Button
+                              variant="outline-primary"
+                              size="sm"
+                              onClick={() => handleEditar(colaborador)}
+                            >
+                              <FaEdit />
+                            </Button>
+                            <Button
+                              variant="outline-danger"
+                              size="sm"
+                              onClick={() => handleEliminar(colaborador)}
+                            >
+                              <FaTrash />
+                            </Button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </Table>
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      {/* Modals */}
+      <ModalEliminarColaborador
         show={showModalEliminar}
         onHide={() => setShowModalEliminar(false)}
-        centered
-      >
-        <Modal.Header closeButton>
-          <Modal.Title>Confirmar eliminación</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          ¿Deseas eliminar el usuario{" "}
-          <strong>{colaboradorAEliminar?.name}</strong>?
-        </Modal.Body>
-        <Modal.Footer>
-          <Button
-            variant="secondary"
-            onClick={() => setShowModalEliminar(false)}
-          >
-            Cancelar
-          </Button>
-          <Button variant="danger" onClick={confirmarEliminacion}>
-            Eliminar
-          </Button>
-        </Modal.Footer>
-      </Modal>
+        colaborador={colaboradorAEliminar}
+        onConfirmar={confirmarEliminacion}
+        loading={loadingEliminar}
+      />
 
-      {/* Modal para editar colaborador */}
       <ModalEditarColaborador
         show={showModalEditar}
         handleClose={() => setShowModalEditar(false)}
@@ -241,23 +364,22 @@ const ColaboradoresPage = () => {
         onColaboradorActualizado={handleColaboradorActualizado}
       />
 
-      {/* Modal para crear colaborador */}
       <ModalCrearColaborador
         show={showModalCrear}
         handleClose={() => setShowModalCrear(false)}
         onColaboradorCreado={handleColaboradorCreado}
       />
 
-      {/* Modal para cambiar foto de perfil */}
       <Modal
         show={showModalFoto}
         onHide={() => setShowModalFoto(false)}
         centered
+        size="lg"
       >
-        <Modal.Header closeButton>
+        <Modal.Header closeButton className="py-3">
           <Modal.Title>Cambiar Foto de Perfil</Modal.Title>
         </Modal.Header>
-        <Modal.Body>
+        <Modal.Body className="py-3">
           <Form.Group>
             <Form.Label>Seleccionar nueva foto</Form.Label>
             <Form.Control
@@ -266,32 +388,39 @@ const ColaboradoresPage = () => {
               onChange={async (e) => {
                 const file = e.target.files[0];
                 if (!file) return;
+                if (file.size > 2 * 1024 * 1024) {
+                  toast.error("La imagen debe ser menor a 2MB");
+                  return;
+                }
                 const base64 = await toBase64(file);
                 setFotoBase64(base64);
                 setPreviewNuevaFoto(base64);
               }}
+              size="sm"
             />
           </Form.Group>
           {previewNuevaFoto && (
-            <div className="mt-3 text-center">
+            <div className="text-center mt-3">
               <Image
                 src={previewNuevaFoto}
                 alt="Vista previa"
                 style={{
-                  width: 100,
-                  height: 100,
-                  borderRadius: "50%",
+                  width: 120,
+                  height: 120,
                   objectFit: "cover",
                 }}
                 roundedCircle
-                width={120}
-                height={120}
+                className="shadow"
               />
             </div>
           )}
         </Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" onClick={() => setShowModalFoto(false)}>
+        <Modal.Footer className="py-2">
+          <Button
+            variant="outline-secondary"
+            onClick={() => setShowModalFoto(false)}
+            size="sm"
+          >
             Cancelar
           </Button>
           <Button
@@ -316,7 +445,7 @@ const ColaboradoresPage = () => {
 
                 const data = await res.json();
                 if (data.codigo === 200) {
-                  toast.success("Foto actualizada");
+                  toast.success("Foto actualizada correctamente");
                   setColaboradores((prev) =>
                     prev.map((col) =>
                       col.id === colaboradorParaFoto.id
@@ -332,6 +461,7 @@ const ColaboradoresPage = () => {
                 toast.error("Error al actualizar foto");
               }
             }}
+            size="sm"
           >
             Confirmar
           </Button>

@@ -50,7 +50,7 @@ function App() {
         <Route
           path="productos"
           element={
-            <RequireRole allow={['admin', 'collaborator']}>
+            <RequireRole allow={['admin']}>
               <ProductosPage />
             </RequireRole>
           }
@@ -60,7 +60,7 @@ function App() {
         <Route
           path="citas"
           element={
-            <RequireRole allow={['admin']}>
+            <RequireRole allow={['admin', 'collaborator']}>
               <HistorialReservas />
             </RequireRole>
           }

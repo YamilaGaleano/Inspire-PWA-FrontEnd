@@ -31,20 +31,32 @@
   opacity: 0.7;
 }
 
-
-
-/* .icono-editar {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  background-color: rgba(0, 0, 0, 0.6);
-  color: white;
-  border-radius: 50%;
-  padding: 4px;
-  font-size: 12px;
-  display: none;
-  z-index: 2;
-} */
+  .foto-editable-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+  }
+  
+  .foto-editable-container:hover::after {
+    content: '✎';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  
+  .foto-editable-container:hover img {
+    opacity: 0.8;
+  }
 
 
 

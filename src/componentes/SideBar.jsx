@@ -3,9 +3,9 @@ import { NavLink } from 'react-router-dom';
 
 const ALL_ITEMS = [
   { to: '/Admin/inicio',    icon: <FaHome />,       label: 'Inicio',     roles: ['admin','collaborator'] },
-  { to: '/Admin/citas',     icon: <FaCalendarAlt />,label: 'Citas',      roles: ['admin'] },
+  { to: '/Admin/citas',     icon: <FaCalendarAlt />,label: 'Citas',      roles: ['admin', 'collaborator'] },
   { to: '/Admin/servicios', icon: <FaCut />,        label: 'Servicios',  roles: ['admin'] },
-  { to: '/Admin/productos', icon: <FaBoxOpen />,    label: 'Productos',  roles: ['admin','collaborator'] },
+  { to: '/Admin/productos', icon: <FaBoxOpen />,    label: 'Productos',  roles: ['admin'] },
   { to: '/Admin/empleados', icon: <FaUser />,       label: 'Empleados',  roles: ['admin'] },
   { to: '/admin/sucursales', icon: <FaBuilding />, label: 'Sucursales',  roles: ['admin'] },
 ];
