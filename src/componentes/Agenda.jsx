@@ -54,6 +54,19 @@ const Agenda = () => {
     return colores[estado] || "#007bff"; // Azul por defecto
   };
 
+  const calcularDuracionDesdeAppointmentTime = (appointmentTime) => {
+  if (!appointmentTime || !appointmentTime.includes(" - ")) return 30; // fallback
+
+  const [inicioStr, finStr] = appointmentTime.split(" - ");
+  const formato = "HH:mm:ss";
+
+  const inicio = moment(inicioStr, formato);
+  const fin = moment(finStr, formato);
+
+  return fin.diff(inicio, "minutes");
+};
+
+
   const obtenerReservas = async () => {
     try {
       const colaboradorId = sessionStorage.getItem("user");
@@ -83,8 +96,9 @@ const Agenda = () => {
 
         const eventosFormateados = data.appointmentSlots
           .map((r) => {
-            const mStart = moment.parseZone(r.appointmentDate);
-            const mEnd = mStart.clone().add(r.duration || 30, "minutes");
+              const mStart = moment(r.appointmentDate);
+              const duracion = calcularDuracionDesdeAppointmentTime(r.appointmentTime);
+              const mEnd = mStart.clone().add(duracion, "minutes");
 
             return {
               id: r.appointmentID,
@@ -94,7 +108,7 @@ const Agenda = () => {
               servicio: r.serviceName,
               cliente: r.clientName,
               estado: r.status || "Confirmado",
-              duracion: r.duration || 30,
+              duracion: duracion,
               colaborador: r.collaboratorName,
               style: {
                 backgroundColor: obtenerColorPorEstado(r.status),
@@ -186,8 +200,8 @@ const Agenda = () => {
       const colaboradorId = sessionStorage.getItem("user");
       const payload = {
         userId: colaboradorId,
-        startTime: disableStart,
-        endTime: disableEnd,
+        startTime: moment(disableStart).format("YYYY-MM-DDTHH:mm:ss"),
+        endTime: moment(disableEnd).format("YYYY-MM-DDTHH:mm:ss"),
       };
 
       const response = await fetch(

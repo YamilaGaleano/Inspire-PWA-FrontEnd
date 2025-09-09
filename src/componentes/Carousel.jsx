@@ -15,6 +15,7 @@ const DIA_NOMBRE = {
   5: 'Viernes',
   6: 'Sábado',
   7: 'Domingo',
+  0: 'Domingo',
 };
 
 // JS: 0=Dom,1=Lun,…6=Sáb  ->  nuestro esquema: 1..7 (Lun..Dom)
