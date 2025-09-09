@@ -1,30 +1,32 @@
-
-import { useParams } from "react-router-dom";
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import Header from "./Header";
 import Carousel from "./Carousel";
 import MainContent from "./MainContent";
 import Footer from "./Footer";
+import { useReserva } from "../context/ReservaContext";
 
 const HomePage = () => {
-  // const { id } = useParams();
-  // const apiUrl = import.meta.env.VITE_API_URL;
+  const navigate = useNavigate();
+  const {
+    resetReserva
+  } = useReserva();
 
-  // useEffect(() => {
-  //   if (id) {
-  //     localStorage.setItem("franchiseId", id);
-  //     fetch(`${apiUrl}/api/Franchise/GetByID/${id}`)
-  //       .then((res) => res.json())
-  //       .then((data) => {
-  //         if (data.codigo === 200) {
-  //           console.log("mensaje", data.mensaje);
-  //         } else {
-  //           console.error("Error al obtener sucursal:", data.mensaje);
-  //         }
-  //       })
-  //       .catch((error) => console.error("Error:", error));
-  //   }
-  // }, [id]);
+  // resetReserva();
+
+  useEffect(() => {
+    // Agrego una entrada extra para “atrapar” el primer back
+    window.history.pushState({ from: "HomePage" }, "", window.location.href);
+
+    const onPop = (e) => {
+      e.preventDefault?.();
+      navigate("/", { replace: true }); // siempre volver al inicio
+    };
+
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [navigate]);
+
 
   return (
     <div className="home-container">

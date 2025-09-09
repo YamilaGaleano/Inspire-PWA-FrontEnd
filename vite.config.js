@@ -28,17 +28,17 @@ export default defineConfig({
           //Iconos de la app (ver si es posible conseguir png de los tamaños requeridos)
           icons: [
             {
-              src: 'logoMobile.png',
+              src: 'public/assets/logo-nbse-transparent-fixed.png',
               sizes: '192x192',
               type: 'image/png'
             },
             {
-              src: 'logoMobile.png',
+              src: 'public/assets/logo-nbse-transparent-fixed.png',
               sizes: '512x512',
               type: 'image/png'
             },
             {
-              src: 'logoMobile.png',
+              src: 'public/assets/logo-nbse-transparent-fixed.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any maskable'

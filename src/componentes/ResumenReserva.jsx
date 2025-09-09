@@ -11,14 +11,21 @@ const ResumenReserva = () => {
     horariosSeleccionados,
   } = useReserva();
 
-  console.log("sucursal", sucursalSeleccionada.name)
+  let sucursal = sucursalSeleccionada;
+  if (!sucursalSeleccionada) {
+    try {
+      const raw = localStorage.getItem("franchise");
+      if (raw) sucursal = JSON.parse(raw);
+    } catch {}
+  }
+
 
   const navigate = useNavigate();
 
   return (
     <div className="resumen-panel"> {/* ← esta se estira */}
-      <h6 className="fw-bold mb-1">{sucursalSeleccionada?.name}</h6>
-      <div className="text-muted small">{sucursalSeleccionada?.address}</div>
+      <h6 className="fw-bold mb-1">{sucursal?.name}</h6>
+      <div className="text-muted small">{sucursal?.address}</div>
 
       <hr />
       <h6 className="fw-bold">Resumen</h6>
@@ -40,7 +47,7 @@ const ResumenReserva = () => {
           <hr className="my-3" />
           <div className="d-flex align-items-center gap-2">
             <img
-              src={`/assets/${colaboradorSeleccionado.photo.url}`}
+              src={`${colaboradorSeleccionado.photo.url}`}
               alt={colaboradorSeleccionado.name}
               className="resumen-colaborador-img"
             />

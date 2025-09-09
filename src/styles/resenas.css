@@ -14,11 +14,16 @@
 
 .resenas-scroll {
   display: flex;
+  flex-wrap: nowrap;
   overflow-x: auto;
+  overflow-y: hidden;
   gap: 1.5rem;
-  scroll-snap-type: x mandatory;
+  column-gap: 1.5rem;
   padding: 1rem 0;
+  justify-content: flex-start;
+  scrollbar-width: none;
 }
+.resenas-scroll::-webkit-scrollbar { display: none; }
 
 .resena-card {
   flex: 0 0 auto;
@@ -27,11 +32,17 @@
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   padding: 1.2rem;
-  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   font-family: "Segoe UI", sans-serif;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  outline: none;
+}
+
+.resena-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
 }
 
 .resena-header {
@@ -82,47 +93,12 @@
   line-height: 1.4;
 }
 
-.resena-card {
-  flex: 0 0 auto;
-  width: 280px;
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  padding: 1.2rem;
-  scroll-snap-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.resena-card:hover {
-  transform: translateY(-6px) scale(1.03);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-}
-
-.resenas-scroll {
-  display: flex;
-  overflow-x: auto;
-  gap: 1.5rem;
-  scroll-snap-type: x mandatory;
-  padding: 1rem 0;
-  justify-content: center;
-  scrollbar-width: none; /* Oculta scroll en Firefox */
-}
-
-.resenas-scroll::-webkit-scrollbar {
-  display: none; /* Oculta scroll en Chrome/Safari */
-}
-
 .resenas-section {
   background-color:#e7e4e4b2;
-  width: 100vw;  /* Forzamos a ocupar todo el ancho */
+  width: 100vw;  
   margin-left: calc(-50vw + 50%);
   padding: 4rem 0;
 }
-
-
 
 .section-header {
   text-align: left;
@@ -139,7 +115,7 @@
   font-weight: 500;
 }
 
-
-
-
-
+.resena-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+}
