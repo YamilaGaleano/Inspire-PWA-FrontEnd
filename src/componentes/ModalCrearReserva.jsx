@@ -57,6 +57,26 @@ const ModalCrearReserva = ({ show, handleClose }) => {
       .then((data) => data.codigo === 200 && setServicios(data.servicios));
   }, [sucursalSeleccionada]);
 
+  const getBloqueHorarios = (slots, startTime, duracionMinutos) => {
+  const minutosPorSlot = 5;
+  const cantidadSlotsNecesarios = Math.ceil(duracionMinutos / minutosPorSlot);
+
+  const startIndex = slots.findIndex(s => s.startTime === startTime);
+  if (startIndex === -1) return [];
+
+  const bloque = slots.slice(startIndex, startIndex + cantidadSlotsNecesarios);
+
+  // Validar que son consecutivos
+  for (let i = 1; i < bloque.length; i++) {
+    const prev = new Date(bloque[i - 1].startTime);
+    const curr = new Date(bloque[i].startTime);
+    const diff = (curr - prev) / (1000 * 60); // en minutos
+    if (diff !== minutosPorSlot) return []; // No son consecutivos
+  }
+
+  return bloque;
+};
+
   useEffect(() => {
     if (!sucursalSeleccionada || !servicioSeleccionado) return;
 
@@ -101,14 +121,24 @@ const ModalCrearReserva = ({ show, handleClose }) => {
     setFormaPago("local");
   };
 
+  
+
   const handleSubmit = async (e) => {
   e.preventDefault();
   setLoading(true);
 
   const slotSeleccionado = slots.find(s => s.startTime === horaSeleccionada);
-
-  if (!slotSeleccionado?.id) {
+  if (!slotSeleccionado) {
     setMensaje("No se pudo encontrar el slot seleccionado");
+    setTipoMensaje("danger");
+    setLoading(false);
+    return;
+  }
+
+  const bloqueSeleccionado = getBloqueHorarios(slots, horaSeleccionada, servicioSeleccionado.duration);
+
+  if (bloqueSeleccionado.length === 0) {
+    setMensaje("No hay suficientes turnos disponibles para cubrir la duración del servicio.");
     setTipoMensaje("danger");
     setLoading(false);
     return;
@@ -120,10 +150,11 @@ const ModalCrearReserva = ({ show, handleClose }) => {
     phone: cliente.telefono,
     serviceId: servicioSeleccionado.id,
     franchiseId: sucursalSeleccionada.id,
-    appointmentSlots: [slotSeleccionado.id],
+    appointmentSlots: bloqueSeleccionado.map(s => s.id),
     collaboratorId: colaboradorSeleccionado.id,
     isPaid: formaPago === "online"
   };
+
 
   try {
     const response = await fetch(`${apiUrl}/api/Appointment/FinalizeAppointment`, {
