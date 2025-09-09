@@ -83,7 +83,7 @@ const Agenda = () => {
 
         const eventosFormateados = data.appointmentSlots
           .map((r) => {
-            const mStart = moment.parseZone(r.appointmentDate);
+            const mStart = moment(r.appointmentDate);
             const mEnd = mStart.clone().add(r.duration || 30, "minutes");
 
             return {
@@ -186,8 +186,8 @@ const Agenda = () => {
       const colaboradorId = sessionStorage.getItem("user");
       const payload = {
         userId: colaboradorId,
-        startTime: disableStart,
-        endTime: disableEnd,
+        startTime: moment(disableStart).format("YYYY-MM-DDTHH:mm:ss"),
+        endTime: moment(disableEnd).format("YYYY-MM-DDTHH:mm:ss"),
       };
 
       const response = await fetch(
